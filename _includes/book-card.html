@@ -1,25 +1,12 @@
-{% assign chronological_posts = site.posts | sort: 'date' %}
-{% assign post_number = 0 %}
-{% for entry in chronological_posts %}
-    {% if entry.url == include.post.url %}{% assign post_number = forloop.index %}{% break %}{% endif %}
-{% endfor %}
-{% assign cover = include.post.cover_art | default: 'circuits' %}
-<article class="book-item">
-    <a class="book-cover cover-{{ cover }}" href="{{ include.post.url | relative_url }}">
-        <div class="book-topline">
-            <span>{{ include.post.category | replace: '-', ' ' }}</span>
-            <span><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' }}</time> · PLATE {% if post_number < 10 %}0{% endif %}{{ post_number }}</span>
-        </div>
-        <div class="cover-art-frame optical-well">
-            <img class="cover-art" src="{{ '/assets/' | append: cover | append: '.svg' | relative_url }}" width="800" height="320" alt="" loading="lazy">
-        </div>
-        <div class="cover-body">
-            <h3>{{ include.post.title }}</h3>
-            {% if include.post.description %}<p class="cover-deck">{{ include.post.description }}</p>{% endif %}
-        </div>
-        <span class="cover-bottom">
-            <span>ADITYA SARANGI · READ ESSAY</span>
-            <span class="pad-arrow" aria-hidden="true">↗</span>
-        </span>
-    </a>
+{% assign art = 'ideas' %}
+{% if include.post.cover_art == 'melody' %}{% assign art = 'listening' %}{% endif %}
+{% if include.post.title contains 'NVIDIA' %}{% assign art = 'patterns' %}{% endif %}
+<article class="journal-entry">
+  <a class="journal-image art-{{ art }}" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/editorial-' | append: art | append: '.svg' | relative_url }}" alt="" loading="lazy" width="800" height="560"></a>
+  <div class="entry-copy">
+    <p class="entry-meta">{{ include.post.category | replace: '-', ' ' }} <span aria-hidden="true">·</span> <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%B %-d, %Y' }}</time></p>
+    <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    {% if include.post.description %}<p class="entry-description">{{ include.post.description }}</p>{% endif %}
+    <a class="entry-link" href="{{ include.post.url | relative_url }}" aria-label="Read {{ include.post.title | escape }}">Read the story</a>
+  </div>
 </article>

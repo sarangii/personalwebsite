@@ -5,3 +5,6 @@
 @media(max-width:767px) and (max-height:800px){.journey-stage{min-height:720px}.left-column{top:120px}.topline{top:82px}.month-counter{line-height:1}.month-number{font-size:38px}.phase{margin-top:8px}.month-copy h2{font-size:23px}.month-copy>p{font-size:13px;line-height:1.4}.object-area{top:47%;bottom:10%}.months-rail{top:128px;bottom:82px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.journey{height:auto}.journey-stage{position:relative}.play{display:none!important}}
 @media print{.journey,.footer,.dialog,.lanes{display:none}.timeline-summary,.source-section{padding:20px;background:white}.table-details>summary{display:none}.table-details:not([open])>*{display:block}.milestone-table{display:table!important}.source-list a{font-size:10px}.summary-heading h2{font-size:30px}}
+/* Match the journal's editorial palette while preserving the interactive timeline. */
+:root{--paper:#f6f5ed;--ink:#203b2c;--muted:#536b5a;--line:#b8c7b6;--accent:#456c48;--lime:#d6dfc0}
+.summary-heading h2,.source-section h2,.dialog h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}

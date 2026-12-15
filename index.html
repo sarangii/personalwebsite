@@ -3,79 +3,13 @@ layout: default
 description: Essays and notes by Aditya Sarangi on ideas, music, culture, and the things that pull his attention.
 ---
 <section class="home-intro" aria-labelledby="home-title">
-  <div class="intro-heading">
-    <p class="home-kicker">A personal journal <span aria-hidden="true">✳</span></p>
-    <h1 id="home-title">A curious<br>state of <em>mind.</em></h1>
-  </div>
-  <div class="intro-aside">
-    <p>Hi, I’m Aditya. This is a place for ideas, music, culture, and the things that pull my attention.</p>
-    <a href="#about">A little more about me <span aria-hidden="true">↗</span></a>
-  </div>
+  <div><p class="kicker">A personal journal <span aria-hidden="true">✳</span></p><h1 id="home-title">A curious<br>state of <em>mind.</em></h1></div>
+  <div class="intro-aside"><p>Hi, I’m Aditya. This is a place for ideas, music, culture, and the things that pull my attention.</p><a class="text-link" href="#about">A little more about me</a></div>
 </section>
 <div class="home-layout">
-  <aside class="home-rail" aria-label="Explore the journal">
-    <p class="rail-label">Explore</p>
-    <nav class="rail-links" aria-label="Topics">
-      <a href="{{ '/rabbit-holes.html' | relative_url }}"><span aria-hidden="true">◉</span> Rabbit holes</a>
-      <a href="{{ '/music.html' | relative_url }}"><span aria-hidden="true">♫</span> Music</a>
-      <a href="{{ '/collections.html' | relative_url }}"><span aria-hidden="true">✳</span> Collections</a>
-      <a href="{{ '/transformer/' | relative_url }}"><span aria-hidden="true">▦</span> Transformer studio</a>
-    </nav>
-    <p class="rail-note">Notes from the things I’m learning and making along the way.</p>
-  </aside>
+  <aside class="home-rail" aria-label="Explore the journal"><p class="kicker">Explore</p><nav class="rail-links" aria-label="Topics"><a href="{{ '/rabbit-holes.html' | relative_url }}"><span aria-hidden="true">◉</span> Rabbit holes</a><a href="{{ '/music.html' | relative_url }}"><span aria-hidden="true">♫</span> Music</a><a href="{{ '/collections.html' | relative_url }}"><span aria-hidden="true">✳</span> Collections</a><a href="{{ '/transformer/' | relative_url }}"><span aria-hidden="true">▦</span> Transformer studio</a></nav><p class="rail-note">Notes from the things I’m learning and making along the way.</p></aside>
   <div class="home-main">
-    <section class="journal" id="writing" aria-labelledby="writing-title">
-      <div class="journal-heading"><div><p class="home-kicker">From the notebook</p><h2 id="writing-title">Writing &amp; ideas</h2></div><span>Latest first</span></div>
-      <div class="journal-feed">
-        {% for post in site.posts %}
-        {% assign cover = post.cover_art | default: 'circuits' %}
-        <article class="journal-entry">
-          <a class="journal-image" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/' | append: cover | append: '.svg' | relative_url }}" alt="" loading="lazy" width="800" height="320"></a>
-          <div class="journal-entry-copy">
-            <p class="entry-meta">{{ post.category | replace: '-', ' ' }} <span aria-hidden="true">·</span> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></p>
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-            {% if post.description %}<p class="entry-description">{{ post.description }}</p>{% endif %}
-            <a class="entry-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read the story <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        {% else %}<p>New writing is on its way.</p>{% endfor %}
-      </div>
-    </section>
-    <section class="home-feature" aria-labelledby="feature-title">
-      <div class="feature-copy"><p class="home-kicker">A closer look</p><h2 id="feature-title">Curiosity, under the microscope.</h2><p>Explore the layers of an Intel Pentium MMX microprocessor die.</p></div>
-        <div class="hero-specimen">
-            <div class="specimen-header">
-                <span>SPECIMEN // INTEL PENTIUM MMX (P55C)</span>
-                <span class="specimen-node">0.35 <span class="unit-micro">µm</span> · 4.5M T</span>
-            </div>
-            <div class="specimen-stage optical-well">
-                <picture>
-                    <source srcset="{{ '/assets/die-pentium-mmx.webp' | relative_url }}" type="image/webp">
-                    <img src="{{ '/assets/die-pentium-mmx.jpg' | relative_url }}" alt="Optical micrograph of an Intel Pentium MMX (P55C) microprocessor die showing perimeter wire-bond pads, upper-left tag macro, M4 power stripes over execution logic, and lower L1 cache SRAM arrays." width="1400" height="1208" fetchpriority="high" class="specimen-img">
-                </picture>
-                <button type="button" class="die-zone" data-zone="io" aria-label="Inspect perimeter I/O and ESD wire-bond pad ring"><span class="zone-badge">I/O PAD RING</span></button>
-                <button type="button" class="die-zone" data-zone="tag" aria-label="Inspect upper-left BTB and tag macro"><span class="zone-badge">BTB / TAG</span></button>
-                <button type="button" class="die-zone" data-zone="core" aria-label="Inspect U/V integer and MMX execution core"><span class="zone-badge">U/V &amp; MMX CORE</span></button>
-                <button type="button" class="die-zone" data-zone="l1d" aria-label="Inspect 16 KB L1 data cache SRAM array"><span class="zone-badge">L1-D SRAM</span></button>
-                <button type="button" class="die-zone" data-zone="l1i" aria-label="Inspect 16 KB L1 instruction cache SRAM array"><span class="zone-badge">L1-I SRAM</span></button>
-            </div>
-            <div class="specimen-controls" role="group" aria-label="Die floorplan layers">
-                <button type="button" data-zone="all" aria-pressed="true">ALL</button>
-                <button type="button" data-zone="l1d" aria-pressed="false">L1-D</button>
-                <button type="button" data-zone="l1i" aria-pressed="false">L1-I</button>
-                <button type="button" data-zone="tag" aria-pressed="false">TAG</button>
-                <button type="button" data-zone="core" aria-pressed="false">CORE</button>
-                <button type="button" data-zone="io" aria-pressed="false">I/O</button>
-            </div>
-            <div class="specimen-footer">
-                <p class="specimen-readout" aria-live="polite">FULL DIE // 1997 P55C · MANHATTAN ROUTING &amp; BILATERAL SRAM</p>
-                <p class="specimen-credit">Micrograph: <a href="https://commons.wikimedia.org/wiki/File:Intel_Pentium_MMX_die.JPG" target="_blank" rel="noopener">Pauli Rautakorpi</a> (CC BY 3.0)</p>
-            </div>
-        </div>
-    </section>
-    <section class="home-about" id="about" aria-labelledby="about-title">
-      <div class="home-about-copy"><p class="home-kicker">Hello again</p><h2 id="about-title">A little about me.</h2><p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p><p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p><a href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
-      <figure><picture><source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp"><img src="{{ '/aditya-headshot.jpeg' | relative_url }}" alt="Aditya Sarangi" loading="lazy" width="480" height="600"></picture><figcaption>A work in progress, as always.</figcaption></figure>
-    </section>
+    <section class="journal" id="writing" aria-labelledby="writing-title"><div class="section-header"><div><p class="kicker">From the notebook</p><h2 id="writing-title">Writing &amp; ideas</h2></div><span>Latest first</span></div><div class="journal-feed">{% for post in site.posts %}{% include book-card.html post=post %}{% else %}<p>New writing is on its way.</p>{% endfor %}</div></section>
+    <section class="home-about" id="about" aria-labelledby="about-title"><div><p class="kicker">Hello again</p><h2 id="about-title">A little about me.</h2><p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p><p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p><a class="text-link" href="mailto:aditya.sarangi65@gmail.com">Say hello</a></div><figure><picture><source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp"><img src="{{ '/aditya-headshot.jpeg' | relative_url }}" alt="Aditya Sarangi" loading="lazy" width="480" height="600"></picture><figcaption>A work in progress, as always.</figcaption></figure></section>
   </div>
 </div>
