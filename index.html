@@ -2,29 +2,47 @@
 layout: default
 description: Essays and notes by Aditya Sarangi on ideas, music, culture, and the things that pull his attention.
 ---
-<section class="hero-die" aria-labelledby="cover-title">
-    <div class="plate-meta">
-        <span>FLOORPLAN // DIE 01</span>
-        <span>P55C SILICON SPECIMEN &amp; FIELD JOURNAL</span>
-        <span class="status-live"><i aria-hidden="true"></i> ONGOING · {% if site.posts.size < 10 %}0{% endif %}{{ site.posts | size }} ESSAYS</span>
-    </div>
-    <div class="hero-grid">
-        <div class="hero-editorial">
-            <div class="hero-copy">
-                <p class="eyebrow">The personal journal of Aditya Sarangi</p>
-                <h1 id="cover-title">A curious<br>state of <em>mind.</em></h1>
-                <p class="hero-deck">Essays on ideas, culture, and things that pull my attention.</p>
-                <div class="hero-actions">
-                    <a href="#writing" class="pad-cta">Open the notebook <span aria-hidden="true">↓</span></a>
-                    <a href="{{ '/transformer/' | relative_url }}" class="pad-link">Transformer studio <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-            <div class="hero-specs">
-                <div class="spec-cell"><span class="spec-label">WRITING</span><span class="spec-val">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts | size }} PLATES</span></div>
-                <div class="spec-cell"><span class="spec-label">SUBSYSTEMS</span><span class="spec-val">04 THREADS</span></div>
-                <div class="spec-cell"><span class="spec-label">DOMAIN</span><span class="spec-val">IDEAS · TECH · MUSIC</span></div>
-            </div>
-        </div>
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="intro-heading">
+    <p class="home-kicker">A personal journal <span aria-hidden="true">✳</span></p>
+    <h1 id="home-title">A curious<br>state of <em>mind.</em></h1>
+  </div>
+  <div class="intro-aside">
+    <p>Hi, I’m Aditya. This is a place for ideas, music, culture, and the things that pull my attention.</p>
+    <a href="#about">A little more about me <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="home-layout">
+  <aside class="home-rail" aria-label="Explore the journal">
+    <p class="rail-label">Explore</p>
+    <nav class="rail-links" aria-label="Topics">
+      <a href="{{ '/rabbit-holes.html' | relative_url }}"><span aria-hidden="true">◉</span> Rabbit holes</a>
+      <a href="{{ '/music.html' | relative_url }}"><span aria-hidden="true">♫</span> Music</a>
+      <a href="{{ '/collections.html' | relative_url }}"><span aria-hidden="true">✳</span> Collections</a>
+      <a href="{{ '/transformer/' | relative_url }}"><span aria-hidden="true">▦</span> Transformer studio</a>
+    </nav>
+    <p class="rail-note">Notes from the things I’m learning and making along the way.</p>
+  </aside>
+  <div class="home-main">
+    <section class="journal" id="writing" aria-labelledby="writing-title">
+      <div class="journal-heading"><div><p class="home-kicker">From the notebook</p><h2 id="writing-title">Writing &amp; ideas</h2></div><span>Latest first</span></div>
+      <div class="journal-feed">
+        {% for post in site.posts %}
+        {% assign cover = post.cover_art | default: 'circuits' %}
+        <article class="journal-entry">
+          <a class="journal-image" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/' | append: cover | append: '.svg' | relative_url }}" alt="" loading="lazy" width="800" height="320"></a>
+          <div class="journal-entry-copy">
+            <p class="entry-meta">{{ post.category | replace: '-', ' ' }} <span aria-hidden="true">·</span> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {% if post.description %}<p class="entry-description">{{ post.description }}</p>{% endif %}
+            <a class="entry-link" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read the story <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        {% else %}<p>New writing is on its way.</p>{% endfor %}
+      </div>
+    </section>
+    <section class="home-feature" aria-labelledby="feature-title">
+      <div class="feature-copy"><p class="home-kicker">A closer look</p><h2 id="feature-title">Curiosity, under the microscope.</h2><p>Explore the layers of an Intel Pentium MMX microprocessor die.</p></div>
         <div class="hero-specimen">
             <div class="specimen-header">
                 <span>SPECIMEN // INTEL PENTIUM MMX (P55C)</span>
@@ -54,33 +72,10 @@ description: Essays and notes by Aditya Sarangi on ideas, music, culture, and th
                 <p class="specimen-credit">Micrograph: <a href="https://commons.wikimedia.org/wiki/File:Intel_Pentium_MMX_die.JPG" target="_blank" rel="noopener">Pauli Rautakorpi</a> (CC BY 3.0)</p>
             </div>
         </div>
-    </div>
-</section>
-<section class="writing-list" id="writing" aria-labelledby="writing-title">
-    <div class="section-heading"><div><span class="eyebrow">01 / The reading room</span><h2 id="writing-title">Selected writing</h2></div><span class="section-note">Ideas worth spending time with.</span></div>
-    <div class="writing-grid">{% for post in site.posts limit: 4 %}{% include book-card.html post=post %}{% else %}<p class="empty-state">The first piece is on its way.</p>{% endfor %}</div>
-    {% if site.posts.size > 4 %}
-    <div class="writing-archive">
-        <h3 class="eyebrow">Earlier notes</h3>
-        <ul class="archive-list">
-            {% for post in site.posts offset: 4 %}
-            <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="archive-cat">{{ post.category | replace: '-', ' ' }}</span></li>
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
-</section>
-<section class="interests" aria-labelledby="interests-title">
-    <div class="section-heading"><div><span class="eyebrow">02 / A table of contents</span><h2 id="interests-title">Follow a thread</h2></div></div>
-    <div class="interests-grid">
-        <a class="interest interest-ideas" href="{{ '/rabbit-holes.html' | relative_url }}"><div class="interest-meta"><span class="interest-number">I / Ideas</span><span class="interest-coord">BANK 00 · 00</span></div><span class="interest-symbol" aria-hidden="true">{% include subsystem-glyph.html symbol='rings' %}</span><h3>Rabbit holes <span aria-hidden="true">↗</span></h3><p>Ideas, obsessions, and half-formed thoughts worth writing down.</p></a>
-        <a class="interest interest-music" href="{{ '/music.html' | relative_url }}"><div class="interest-meta"><span class="interest-number">II / Listening</span><span class="interest-coord">BANK 00 · 01</span></div><span class="interest-symbol" aria-hidden="true">{% include subsystem-glyph.html symbol='waves' %}</span><h3>Music <span aria-hidden="true">↗</span></h3><p>What I’m listening to, thinking about, and discovering.</p></a>
-        <a class="interest interest-collections" href="{{ '/collections.html' | relative_url }}"><div class="interest-meta"><span class="interest-number">III / Keeping</span><span class="interest-coord">BANK 01 · 00</span></div><span class="interest-symbol" aria-hidden="true">{% include subsystem-glyph.html symbol='bars' %}</span><h3>Collections <span aria-hidden="true">↗</span></h3><p>Links, quotes, books, and other bits worth keeping.</p></a>
-        <a class="interest interest-studio" href="{{ '/transformer/' | relative_url }}"><div class="interest-meta"><span class="interest-number">IV / Making</span><span class="interest-coord">BANK 01 · 01</span></div><span class="interest-symbol" aria-hidden="true">{% include subsystem-glyph.html symbol='coils' %}</span><h3>Transformer studio <span aria-hidden="true">↗</span></h3><p>A 12-month visual manufacturing study of a three-phase power transformer, from steel coil to factory testing.</p></a>
-    </div>
-</section>
-<section class="about" id="about" aria-labelledby="about-title">
-    <div class="about-heading"><span class="eyebrow">03 / About the author</span><h2 id="about-title">Always<br>a little<br><em>curious.</em></h2><span class="author-signature">Aditya Sarangi</span></div>
-    <div class="about-copy"><p>I work in the Founder's office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p><p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p><a class="pad-link" href="mailto:aditya.sarangi65@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div>
-    <figure class="about-portrait"><picture><source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp"><img src="{{ '/aditya-headshot.jpeg' | relative_url }}" alt="Aditya Sarangi" class="about-photo" loading="lazy" width="480" height="600"></picture><div class="portrait-meta"><figcaption>A work in progress, as always.</figcaption><span class="portrait-coord">BLR // IN</span></div></figure>
-</section>
+    </section>
+    <section class="home-about" id="about" aria-labelledby="about-title">
+      <div class="home-about-copy"><p class="home-kicker">Hello again</p><h2 id="about-title">A little about me.</h2><p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p><p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p><a href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
+      <figure><picture><source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp"><img src="{{ '/aditya-headshot.jpeg' | relative_url }}" alt="Aditya Sarangi" loading="lazy" width="480" height="600"></picture><figcaption>A work in progress, as always.</figcaption></figure>
+    </section>
+  </div>
+</div>

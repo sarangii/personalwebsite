@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261128">
+    {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261215">{% endif %}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%224%22 y=%224%22 width=%2292%22 height=%2292%22 rx=%226%22 fill=%22%230E1117%22 stroke=%22%23E29D48%22 stroke-width=%226%22/><path d=%22M14 14h10M14 14v10M86 14h-10M86 14v10M14 86h10M14 86v-10M86 86h-10M86 86v-10%22 stroke=%22%23ECEFF4%22 stroke-width=%223%22 fill=%22none%22/><text x=%2250%22 y=%2271%22 text-anchor=%22middle%22 font-size=%2264%22 fill=%22%23ECEFF4%22>%E0%AC%86</text></svg>">
 
     {% seo %}
@@ -23,7 +24,7 @@
         }());
     </script>
 </head>
-<body>
+<body{% if page.url == '/' %} class="home-page"{% endif %}>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="die-frame">
         <div class="die-inner">
