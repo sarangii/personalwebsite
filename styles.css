@@ -50,7 +50,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, figure { margin: 0; }
-h1, h2, h3 { text-wrap: balance; font: 400 1em/1.1 var(--serif); letter-spacing: -.035em; }
+h1, h2, h3 { text-wrap: balance; font: 400 1em/1.1 var(--serif); letter-spacing: -.02em; }
 h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
 h1 em, h2 em { color: var(--accent); }
 img { max-width: 100%; height: auto; }
@@ -63,7 +63,7 @@ a svg, button svg { fill: none; stroke: currentColor; stroke-linecap: round; str
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 2; padding: 10px 16px; background: var(--ink); color: var(--paper); }
 .skip-link:focus { top: 12px; color: var(--paper); }
 .site-shell { padding-inline: var(--gutter); }
-.text-link, .entry-link { display: inline-block; font-size: .94rem; font-weight: 500; text-underline-offset: .4em; }
+.text-link { display: inline-block; font-size: .94rem; font-weight: 500; text-decoration: underline; text-underline-offset: .4em; }
 .kicker, .entry-meta, .post-nav small {
   color: var(--muted);
   font: 600 .75rem/1.6 var(--sans);
@@ -125,15 +125,26 @@ a svg, button svg { fill: none; stroke: currentColor; stroke-linecap: round; str
 .section-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
 .section-header > span { color: var(--muted); font-size: .9rem; white-space: nowrap; }
 .journal-feed { display: grid; gap: clamp(24px, 2.4vw, 40px); }
-.journal-entry { min-width: 0; }
-.journal-image { display: block; overflow: hidden; background: var(--surface); }
-.journal-image img { display: block; width: 100%; transition: transform .4s ease; }
-.journal-image:hover img { transform: scale(1.035); }
+.journal-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  min-width: 0;
+}
+.entry-link { text-decoration: none; }
+/* The title is the single link and its hit area covers the entry. */
+.entry-link::after { content: ''; position: absolute; inset: 0; }
+.journal-entry:hover .text-link { color: var(--accent); }
+.journal-image { overflow: hidden; background: var(--surface); }
+.journal-image img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s ease; }
+.journal-entry:hover img { transform: scale(1.035); }
+.entry-meta time { white-space: nowrap; }
 .entry-meta span { margin: 0 .45em; }
 .journal-entry h3 { margin-top: 14px; font-size: clamp(1.8rem, 2.5vw, 2.35rem); line-height: 1.14; overflow-wrap: anywhere; }
-.journal-entry h3 a { text-decoration: none; }
-.entry-description { margin-top: 14px; color: var(--muted); }
-.entry-link { margin-top: 21px; }
+.entry-description { margin-top: 14px; color: var(--muted); text-wrap: pretty; }
+.entry-copy .text-link { margin-top: 21px; }
 
 /* Collections */
 .page-intro { max-width: 850px; padding-block: var(--section-space); }
@@ -143,18 +154,10 @@ a svg, button svg { fill: none; stroke: currentColor; stroke-linecap: round; str
   margin-top: 28px;
   overflow-wrap: anywhere;
 }
-.page-deck, .post-deck { max-width: 680px; margin-top: 22px; color: var(--muted); font-size: clamp(1.12rem, 1.55vw, 1.4rem); }
+.page-deck, .post-deck { max-width: 680px; margin-top: 22px; color: var(--muted); font-size: clamp(1.12rem, 1.55vw, 1.4rem); text-wrap: pretty; }
 .page-intro .text-link { margin-top: 26px; }
 .listing { border-top: 1px solid var(--line); padding-top: 48px; }
-.listing .journal-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: center;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--line);
-}
-.listing .journal-entry:last-child { border: 0; padding: 0; }
+.listing .journal-entry:not(:last-child) { padding-bottom: 36px; border-bottom: 1px solid var(--line); }
 .listing .entry-copy { max-width: 560px; }
 .empty-state { padding: 40px 0; }
 .empty-state > span { color: var(--sun); font-size: 1.8rem; }
@@ -211,12 +214,14 @@ a svg, button svg { fill: none; stroke: currentColor; stroke-linecap: round; str
   .site-identity { font-size: 1.125rem; gap: 9px; }
   .site-identity img { width: 35px; }
   .top-nav { display: grid; grid-template-columns: 1fr 1fr; }
-  .menu-toggle { margin-right: -8px; }
   .section-header { margin-bottom: 24px; gap: 14px; }
-  .listing .journal-entry, .post-nav { grid-template-columns: 1fr; gap: 24px; }
-  .post-header .entry-meta { margin-top: 34px; }
+  .journal-entry, .post-nav { grid-template-columns: 1fr; gap: 24px; }
+  .post-header .entry-meta { margin-top: 34px; font-size: .7rem; letter-spacing: .065em; }
   .post-body { margin: 40px auto 55px; }
   .site-footer { align-items: start; flex-direction: column; gap: 16px; padding: 30px 0; }
+}
+@media (max-width: 28rem) {
+  .listing .section-header { flex-direction: column; align-items: start; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

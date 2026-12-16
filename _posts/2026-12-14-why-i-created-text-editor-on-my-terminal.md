@@ -1,6 +1,6 @@
 ---
 layout: post
-cover_art: circuits
+cover_art: terminal
 category: rabbit-holes
 date: 2026-12-14
 title: "Why I created text editor on my terminal? "
