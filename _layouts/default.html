@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261216">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23355140'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Georgia' font-size='55' fill='%23f6f5ed'%3Ea%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261216-2">
+  {% if page.url == '/' %}
+    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261216-2">
+  {% endif %}
+  <link rel="icon" href="{{ '/assets/sunrise.svg' | relative_url }}" type="image/svg+xml">
   {% seo %}
   {% feed_meta %}
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -17,6 +19,7 @@
       var theme;
       try { theme = localStorage.getItem('theme'); } catch (error) {}
       document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.add('js');
     }());
   </script>
 </head>
@@ -24,18 +27,33 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a href="{{ '/' | relative_url }}" class="site-identity"><span class="identity-mark" aria-hidden="true">a.</span><span><strong>Aditya Sarangi</strong><small>A personal journal</small></span></a>
-      <div class="header-right">
-        <nav class="top-nav" aria-label="Main navigation">
-          <a href="{{ '/' | relative_url }}#writing">Writing</a>
-          <a href="{{ '/rabbit-holes.html' | relative_url }}"{% if page.url == '/rabbit-holes.html' %} aria-current="page"{% endif %}>Rabbit holes</a>
-          <a href="{{ '/music.html' | relative_url }}"{% if page.url == '/music.html' %} aria-current="page"{% endif %}>Music</a>
-          <a href="{{ '/collections.html' | relative_url }}"{% if page.url == '/collections.html' %} aria-current="page"{% endif %}>Collections</a>
-          <a href="{{ '/transformer/' | relative_url }}">Studio</a>
-          <a href="{{ '/' | relative_url }}#about">About</a>
-        </nav>
-        <button class="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> <span class="theme-label">Dark mode</span></button>
-      </div>
+      <a href="{{ '/' | relative_url }}" class="site-identity">
+        <img src="{{ '/assets/sunrise.svg' | relative_url }}" alt="" width="44" height="44">
+        {{ site.title }}
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path class="menu-open" d="M2 8h20M2 16h20"/>
+          <path class="menu-close" d="m4 4 16 16M4 20 20 4"/>
+        </svg>
+      </button>
+      <nav class="top-nav" id="main-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}#writing">Writing</a>
+        <a href="{{ '/rabbit-holes/' | relative_url }}"{% if page.url == '/rabbit-holes/' %} aria-current="page"{% endif %}>Rabbit holes</a>
+        <a href="{{ '/music/' | relative_url }}"{% if page.url == '/music/' %} aria-current="page"{% endif %}>Music</a>
+        <a href="{{ '/collections/' | relative_url }}"{% if page.url == '/collections/' %} aria-current="page"{% endif %}>Collections</a>
+        <a href="{{ '/transformer/' | relative_url }}">Studio</a>
+        <a href="{{ '/' | relative_url }}#about">About</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path class="moon" d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+          </g>
+        </svg>
+      </button>
     </header>
     <main id="main">{{ content }}</main>
     <footer class="site-footer">
@@ -50,7 +68,7 @@
       function sync() {
         var dark = document.documentElement.dataset.theme === 'dark';
         toggle.setAttribute('aria-pressed', String(dark));
-        toggle.querySelector('.theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+        toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       }
       toggle.addEventListener('click', function () {
         var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -59,6 +77,27 @@
         sync();
       });
       sync();
+
+      var menu = document.querySelector('.menu-toggle');
+      var nav = document.getElementById('main-nav');
+      function closeMenu() {
+        menu.setAttribute('aria-expanded', 'false');
+      }
+      menu.addEventListener('click', function () {
+        menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      });
+      document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      document.addEventListener('focusin', function (event) {
+        if (!menu.contains(event.target) && !nav.contains(event.target)) closeMenu();
+      });
     }());
   </script>
 </body>
