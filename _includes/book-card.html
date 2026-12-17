@@ -1,17 +1,17 @@
 {% case include.post.cover_art %}
   {% when 'terminal' %}{% assign art = 'terminal.webp' %}
-  {% when 'circuits' %}{% assign art = 'chip.webp' %}
-  {% when 'melody' %}{% assign art = 'vinyl.webp' %}
-  {% else %}{% assign art = 'ideas.svg' %}
+  {% when 'circuits' %}{% assign art = 'processor.webp' %}
+  {% when 'melody' %}{% assign art = 'turntable.webp' %}
+  {% else %}{% assign art = 'editorial-ideas.svg' %}
 {% endcase %}
 <article class="journal-entry">
   <div class="journal-image">
-    <img src="{{ '/assets/editorial-' | append: art | relative_url }}" alt="" loading="lazy" width="960" height="640">
+    <img src="{{ '/assets/' | append: art | relative_url }}" alt="" loading="lazy" width="960" height="640">
   </div>
   <div class="entry-copy">
     <p class="entry-meta">{{ include.post.category | replace: '-', ' ' }} <span aria-hidden="true">·</span> <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time></p>
     <h3><a class="entry-link" href="{{ include.post.url | relative_url }}">{{ include.post.title | strip | escape }}</a></h3>
     {% if include.post.description %}<p class="entry-description">{{ include.post.description | strip | escape }}</p>{% endif %}
-    <span aria-hidden="true" class="text-link">Read the story</span>
+    <span aria-hidden="true" class="text-link">Read entry →</span>
   </div>
 </article>

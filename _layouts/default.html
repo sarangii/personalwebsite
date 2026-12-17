@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261216-3">
+  <link rel="preload" href="{{ '/assets/fonts/jost.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261217-1">
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261216-3">
+    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261217-1">
   {% endif %}
-  <link rel="icon" href="{{ '/assets/sunrise.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/monogram.svg' | relative_url }}" type="image/svg+xml">
   {% seo %}
   {% feed_meta %}
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -27,9 +27,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a href="{{ '/' | relative_url }}" class="site-identity">
-        <img src="{{ '/assets/sunrise.svg' | relative_url }}" alt="" width="44" height="44">
-        {{ site.title }}
+      <a href="{{ '/' | relative_url }}" class="site-identity" aria-label="{{ site.title }} home">
+        <img src="{{ '/assets/monogram.svg' | relative_url }}" alt="" width="48" height="48">
       </a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -45,15 +44,20 @@
         <a href="{{ '/transformer/' | relative_url }}">Studio</a>
         <a href="{{ '/' | relative_url }}#about">About</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path class="moon" d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/>
-          <g class="sun">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
-          </g>
-        </svg>
-      </button>
+      <div class="utilities">
+        <a class="email-link" href="mailto:aditya.sarangi65@gmail.com" aria-label="Email Aditya" title="Email Aditya">
+          <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path class="moon" d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+            </g>
+          </svg>
+        </button>
+      </div>
     </header>
     <main id="main">{{ content }}</main>
     <footer class="site-footer">

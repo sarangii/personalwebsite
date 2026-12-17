@@ -2,13 +2,29 @@
 layout: default
 ---
 <section class="page-intro" aria-labelledby="category-title">
-  <p class="kicker">A collection of notes</p>
+  {% include journal-object.html section=page.category %}
+  <p class="kicker">Chapter {{ page.chapter }}</p>
   <h1 id="category-title">{{ page.title }}</h1>
   <div class="page-deck">{{ content }}</div>
-  <a class="text-link" href="{{ '/' | relative_url }}#writing">All writing</a>
+  <a class="text-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
 </section>
 <section class="listing" aria-label="{{ page.title }} entries">
   {% assign entries = site.categories[page.category] %}
-  <div class="section-header"><h2>From the notebook</h2><span>{{ entries | size }} {% if entries.size == 1 %}entry{% else %}entries{% endif %}</span></div>
-  <div class="journal-feed">{% for post in entries %}{% include book-card.html post=post %}{% else %}<div class="empty-state"><span aria-hidden="true">✳</span><h3>A little room for what’s next.</h3><p>Notes are still being collected here. In the meantime, explore the rabbit holes.</p><a class="text-link" href="{{ '/rabbit-holes/' | relative_url }}">Explore rabbit holes</a></div>{% endfor %}</div>
+  {% if entries.size > 0 %}
+    <div class="section-header">
+      <h2>From the notebook</h2>
+      <span>{{ entries.size }} {% if entries.size == 1 %}entry{% else %}entries{% endif %}</span>
+    </div>
+    <div class="journal-feed">
+      {% for post in entries %}
+        {% include book-card.html post=post %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>A little room for what’s next.</h2>
+      <p>Notes are still being collected here. In the meantime, explore the rabbit holes.</p>
+      <a class="text-link" href="{{ '/rabbit-holes/' | relative_url }}">Explore rabbit holes</a>
+    </div>
+  {% endif %}
 </section>
