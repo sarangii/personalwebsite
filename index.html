@@ -3,9 +3,10 @@ layout: default
 description: Essays and notes by Aditya Sarangi on ideas, music, culture, and the things that pull his attention.
 ---
 <section class="home-hero" aria-labelledby="home-title">
-  <p class="kicker"><span aria-hidden="true">★</span> {{ site.tagline }} <span aria-hidden="true">★</span></p>
+  <p class="kicker">{{ site.tagline }}</p>
   <h1 id="home-title">{{ site.title }}</h1>
   <p class="hero-deck">A curious state of mind.</p>
+  <div class="hero-art" aria-hidden="true"></div>
 </section>
 
 <section class="home-journal" id="writing" aria-labelledby="writing-title">
@@ -23,22 +24,18 @@ description: Essays and notes by Aditya Sarangi on ideas, music, culture, and th
   <h2 id="explore-title" class="chapter-heading"><span>Explore</span></h2>
   <div class="explore-grid">
     <a class="explore-link" href="{{ '/rabbit-holes/' | relative_url }}">
-      {% include journal-object.html section="rabbit-holes" %}
       <span class="explore-title">Rabbit holes</span>
       Ideas and questions worth following a little further.
     </a>
     <a class="explore-link" href="{{ '/music/' | relative_url }}">
-      {% include journal-object.html section="music" %}
       <span class="explore-title">Music</span>
       Sounds, songs, and the stories around them.
     </a>
     <a class="explore-link" href="{{ '/collections/' | relative_url }}">
-      {% include journal-object.html section="collections" %}
       <span class="explore-title">Collections</span>
       A growing assortment of things worth keeping.
     </a>
     <a class="explore-link" href="{{ '/transformer/' | relative_url }}">
-      {% include journal-object.html section="studio" %}
       <span class="explore-title">Studio</span>
       Experiments and things made along the way.
     </a>

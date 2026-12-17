@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/jost.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261217-1">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=20261217-2">
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261217-1">
+    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=20261217-2">
   {% endif %}
   <link rel="icon" href="{{ '/assets/monogram.svg' | relative_url }}" type="image/svg+xml">
   {% seo %}
@@ -27,8 +27,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a href="{{ '/' | relative_url }}" class="site-identity" aria-label="{{ site.title }} home">
-        <img src="{{ '/assets/monogram.svg' | relative_url }}" alt="" width="48" height="48">
+      <a href="{{ '/' | relative_url }}" class="site-identity" aria-label="AS — {{ site.title }} home">
+        <span aria-hidden="true">AS</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
