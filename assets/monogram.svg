@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="24" fill="#273e36"/>
-  <text x="23" y="33" fill="#faf7ef" font-size="26" font-family="Georgia,serif" text-anchor="middle" letter-spacing="-1">AS</text>
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-4 24 24)" filter="url(#stamp)">
+    <path fill="#b43824" d="M7 2.5 40 2c4 0 5.5 2 5.5 5.5L46 40c0 4-2 5.5-6 5.5L8 46q-5.5 0-5.5-5L2 8q0-5.5 5-5.5Z"/>
+    <path fill="none" stroke="#fff5dc" stroke-width="1.2" d="M8 5h31c3 0 4 1 4 4v30q0 4-4 4H9q-4 0-4-4V9q0-4 3-4Z"/>
+    <path fill="#fff5dc" fill-rule="evenodd" d="M6 36v-1.6q2.5-.4 3.4-3.4L17 11h2.1l7 20.3q.9 2.9 3.3 3.3V36h-11v-1.5q4.2-.3 3.2-2.9L20 27h-7.7L11 31.4q-.9 2.8 3.2 3V36Zm7-11h6.4l-3.1-9z"/>
+    <path fill="#fff5dc" d="M38 18.2q-1.7-6-5.8-6c-4.8 0-5.8 5.3-.7 8l3.4 1.8c9.6 4.7 6.2 14.6-2.1 14.6-3.1 0-5.4-1-7.1-1.8l-.5-6.8h1.6c1.1 4.9 3.6 6.8 6.4 6.8 5.1 0 6.2-5.6 1.4-8.1l-4.1-2.2c-8.9-4.6-6.3-14 1.9-14 3.1 0 4.8.8 6.6 1.5l.5 6.2Z"/>
+  </g>
 </svg>

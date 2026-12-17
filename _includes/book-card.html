@@ -1,15 +1,19 @@
 {% case include.post.cover_art %}
-  {% when 'terminal' %}{% assign art = 'spot-terminal.webp' %}
-  {% when 'circuits' %}{% assign art = 'spot-processor.webp' %}
-  {% when 'melody' %}{% assign art = 'spot-turntable.webp' %}
-  {% else %}{% assign art = 'editorial-ideas.svg' %}
+  {% when 'terminal' %}{% assign art = 'terminal' %}
+  {% when 'circuits' %}{% assign art = 'processor' %}
+  {% when 'melody' %}{% assign art = 'cassette' %}
+  {% else %}{% assign art = 'rabbit-holes' %}
 {% endcase %}
 <article class="journal-entry">
-  <img class="journal-image" src="{{ '/assets/' | append: art | relative_url }}" alt="" loading="lazy" width="288" height="288">
-  <div class="entry-copy">
-    <p class="entry-meta"><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time> <span aria-hidden="true">·</span> {{ include.post.category | replace: '-', ' ' | capitalize | escape }}</p>
+  <div class="entry-cover {{ art }}{% if include.post.title.size > 54 %} long-title{% endif %}">
+    <span class="edition" aria-hidden="true">Nº {% if include.number < 100 %}0{% endif %}{% if include.number < 10 %}0{% endif %}{{ include.number }}</span>
     <h3><a class="entry-link" href="{{ include.post.url | relative_url }}">{{ include.post.title | strip | escape }}</a></h3>
-    {% if include.post.description %}<p class="entry-description">{{ include.post.description | strip | escape }}</p>{% endif %}
+    <img class="entry-art" src="{{ '/assets/paper/' | append: art | append: '.webp' | relative_url }}" alt="" width="300" height="300"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+    <span class="entry-meta">
+      <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' }}</time>
+      {% if include.post.category %}<span class="topic">{{ include.post.category | replace: '-', ' ' | capitalize | escape }}</span>{% endif %}
+    </span>
+    {% if include.post.description %}<span class="entry-description">{{ include.post.description | strip | escape }}</span>{% endif %}
+    <span class="entry-arrow" aria-hidden="true">→</span>
   </div>
-  <svg class="entry-arrow" viewBox="0 0 26 20" width="26" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 10h23m-8-8 8 8-8 8"/></svg>
 </article>

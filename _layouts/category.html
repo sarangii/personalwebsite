@@ -2,10 +2,13 @@
 layout: default
 ---
 <section class="page-intro" aria-labelledby="category-title">
-  <p class="kicker">Chapter {{ page.chapter }}</p>
-  <h1 id="category-title">{{ page.title }}</h1>
-  <div class="page-deck">{{ content }}</div>
-  <a class="text-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+  <div>
+    <p class="kicker">Chapter {{ page.chapter }}</p>
+    <h1 id="category-title">{{ page.title }}</h1>
+    <div class="page-deck">{{ content }}</div>
+    <a class="text-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+  </div>
+  <img src="{{ '/assets/paper/' | append: page.category | append: '.webp' | relative_url }}" alt="" width="240" height="240">
 </section>
 <section class="listing" aria-label="{{ page.title }} entries">
   {% assign entries = site.categories[page.category] %}
@@ -16,7 +19,7 @@ layout: default
     </div>
     <div class="journal-feed">
       {% for post in entries %}
-        {% include book-card.html post=post %}
+        {% include book-card.html post=post number=forloop.rindex %}
       {% endfor %}
     </div>
   {% else %}
