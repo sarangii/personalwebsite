@@ -2,132 +2,188 @@
 layout: default
 description: Essays and notes by Aditya Sarangi on ideas, music, culture, and the things that pull his attention.
 ---
-<section class="home-intro" aria-labelledby="home-title">
-  <div>
-    <p class="kicker">{{ site.tagline }}</p>
-    <h1 id="home-title">{{ site.title }}</h1>
-    <p class="home-deck">A curious state of mind.</p>
+<section class="hero-cinema" aria-labelledby="home-title">
+  <div class="hero-frame">
+    <img
+      class="hero-media"
+      src="{{ '/assets/cinema/hero-daikanyama.webp' | relative_url }}"
+      alt="Kyoto machiya cedar-slat and sudare architectural facade in overcast morning light"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      data-parallax="hero"
+    >
   </div>
-  <img class="shopfront" src="{{ '/assets/paper/shop.webp' | relative_url }}" alt="" width="1000" height="377" fetchpriority="high">
+  <div class="hero-overlay container">
+    <div class="hero-header">
+      <h1 id="home-title" class="hero-title">{{ site.title }}</h1>
+      <p class="hero-subtitle">A curious state of mind.</p>
+    </div>
+    <p class="hero-meta micro-meta">ESSAYS, MUSIC &amp; FIELD NOTES <span aria-hidden="true">|</span> BARIPADA — BANGALORE <span aria-hidden="true">|</span> 35MM JOURNAL</p>
+  </div>
 </section>
 
-<section id="writing" aria-labelledby="writing-title">
-  <div class="section-header">
-    <h2 id="writing-title">Latest writing</h2>
-    {% if site.posts.size > 0 %}
-      <div class="view-switch" role="group" aria-label="Writing view">
-        <button type="button" data-view="shelf" aria-pressed="true" aria-controls="entries">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M2 3h3v13H2zM8 3h2.8v13H8zm5 1 2.7-.6 2.5 12-2.7.6zM1 18h18"/></svg>
-          Shelf
-        </button>
-        <button type="button" data-view="list" aria-pressed="false" aria-controls="entries">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M2 5h1m4 0h11M2 10h1m4 0h11M2 15h1m4 0h11"/></svg>
-          List
-        </button>
-      </div>
-    {% endif %}
+<section class="breather-band surface-sage" aria-label="Journal prologue">
+  <div class="breather-inner container">
+    <p class="kicker kicker-light">PROLOGUE <span aria-hidden="true">|</span> THE JOURNAL</p>
+    <p class="breather-statement">
+      <span>I write about ideas, music, culture,</span>
+      <span>and the things that make me stop</span>
+      <span>and look a little closer.</span>
+    </p>
+    <figure class="breather-plate">
+      <img
+        src="{{ '/assets/cinema/breather-tea-ceramic.webp' | relative_url }}"
+        alt="Speckled stoneware Japanese tea cup on cedar wood"
+        width="900"
+        height="900"
+      >
+    </figure>
   </div>
-  <div id="entries" class="journal-feed shelf-view">
-    {% for post in site.posts %}
-      {% assign position = forloop.index0 | modulo: 3 %}
-      {% if position == 0 %}
-        <div class="shelf">
-          <div class="shelf-track">
-      {% endif %}
-            {% include book-card.html post=post number=forloop.rindex %}
-      {% if position == 2 or forloop.last %}
+</section>
+
+<section id="writing" class="writing-band" aria-labelledby="writing-title">
+  <div class="container">
+    {% if site.posts.size > 0 %}
+      {% assign lead_post = site.posts.first %}
+      {% case lead_post.cover_art %}
+        {% when 'terminal' %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
+        {% when 'circuits' %}{% assign lead_img = '/assets/cinema/story-silicon-macro.webp' %}
+        {% when 'melody' %}{% assign lead_img = '/assets/cinema/story-cassette-kissaten.webp' %}
+        {% else %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
+      {% endcase %}
+      {% assign lead_num = site.posts.size %}
+      <div class="writing-split">
+        <figure class="writing-plate">
+          <div class="plate-frame">
+            <img
+              id="writing-preview-img"
+              data-story-preview
+              src="{{ lead_img | relative_url }}"
+              alt="Editorial still-life for {{ lead_post.title | strip | escape }}"
+              width="1200"
+              height="900"
+            >
           </div>
-          <div class="shelf-nav" hidden>
-            <button type="button" aria-label="Previous notebook">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M22 12H2m7-7-7 7 7 7"/></svg>
-            </button>
-            <span aria-hidden="true"></span>
-            <button type="button" aria-label="Next notebook">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>
-            </button>
+          <figcaption class="plate-caption micro-meta" data-story-caption>
+            Nº {% if lead_num < 100 %}0{% endif %}{% if lead_num < 10 %}0{% endif %}{{ lead_num }} <span aria-hidden="true">|</span> {{ lead_post.date | date: '%d %b %Y' | upcase }} <span aria-hidden="true">|</span> {{ lead_post.category | default: 'journal' | replace: '-', ' ' | upcase }}
+          </figcaption>
+        </figure>
+
+        <div class="writing-index-col">
+          <div class="section-heading">
+            <p class="kicker">LATEST WRITING <span aria-hidden="true">|</span> FIELD NOTES</p>
+            <h2 id="writing-title" class="section-title">Selected Essays</h2>
           </div>
+
+          <ol class="essay-index" data-story-list>
+            {% for post in site.posts %}
+              {% case post.cover_art %}
+                {% when 'terminal' %}{% assign story_img = '/assets/cinema/story-terminal-desk.webp' %}
+                {% when 'circuits' %}{% assign story_img = '/assets/cinema/story-silicon-macro.webp' %}
+                {% when 'melody' %}{% assign story_img = '/assets/cinema/story-cassette-kissaten.webp' %}
+                {% else %}{% assign story_img = '/assets/cinema/story-terminal-desk.webp' %}
+              {% endcase %}
+              {% assign words = post.content | number_of_words %}
+              {% assign reading_minutes = words | plus: 199 | divided_by: 200 %}
+              {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
+              {% capture entry_num %}Nº {% if forloop.rindex < 100 %}0{% endif %}{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}{% endcapture %}
+              {% capture entry_caption %}{{ entry_num }} | {{ post.date | date: '%d %b %Y' | upcase }} | {{ post.category | default: 'journal' | replace: '-', ' ' | upcase }}{% endcapture %}
+              <li
+                class="essay-row{% if forloop.first %} is-featured is-active{% endif %}"
+                data-story-item
+                data-story-img="{{ story_img | relative_url }}"
+                data-story-alt="Editorial still-life for {{ post.title | strip | escape }}"
+                data-story-caption="{{ entry_caption | escape }}"
+              >
+                <a class="essay-link" href="{{ post.url | relative_url }}">
+                  <div class="essay-meta micro-meta">
+                    <span>{{ entry_num }}</span>
+                    <span aria-hidden="true">|</span>
+                    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' | upcase }}</time>
+                    <span aria-hidden="true">|</span>
+                    <span>{{ reading_minutes }} MIN READ</span>
+                  </div>
+                  <h3 class="essay-title">{{ post.title | strip | escape }}</h3>
+                  {% if post.description %}
+                    <p class="essay-deck">{{ post.description | strip | escape }}</p>
+                  {% endif %}
+                  <span class="essay-cta">{% if forloop.first %}Read featured essay{% else %}Read essay{% endif %} <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
         </div>
-      {% endif %}
+      </div>
     {% else %}
       <p>New writing is on its way.</p>
-    {% endfor %}
+    {% endif %}
   </div>
 </section>
 
-<section class="explore-section" aria-labelledby="explore-title">
-  <div class="section-header"><h2 id="explore-title">Explore</h2></div>
-  <div class="explore-grid">
-    {% for section in site.data.sections %}
-      <a class="explore-link" href="{{ section.url | relative_url }}">
-        <img src="{{ '/assets/paper/' | append: section.illustration | append: '.webp' | relative_url }}" alt="" width="148" height="148" loading="lazy">
-        <span class="explore-title">{{ section.title }} <span aria-hidden="true">↗</span></span>
-        {{ section.description }}
-      </a>
-    {% endfor %}
+<section id="about" class="about-band surface-stone" aria-labelledby="about-title">
+  <div class="about-grid container">
+    <div class="about-visual">
+      <div class="about-room">
+        <img
+          src="{{ '/assets/cinema/about-room-atmosphere.webp' | relative_url }}"
+          alt="Quiet Japanese tatami and shoji room with warm wood and garden greenery"
+          width="1200"
+          height="800"
+          data-parallax="base"
+        >
+      </div>
+      <div class="about-portrait" data-parallax="inset">
+        <picture>
+          <source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp">
+          <img
+            src="{{ '/aditya-headshot.jpeg' | relative_url }}"
+            alt="Aditya Sarangi"
+            width="800"
+            height="800"
+          >
+        </picture>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <p class="kicker">ABOUT <span aria-hidden="true">|</span> COLOPHON</p>
+      <h2 id="about-title" class="section-title">Hello, I’m <em>Aditya.</em></h2>
+      <div class="about-prose">
+        <p>I write about ideas, music, culture, and the things that make me stop and look a little closer.</p>
+        <p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p>
+        <p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p>
+      </div>
+      <a class="hairline-link" href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
-<section class="home-about" id="about" aria-labelledby="about-title">
-  <picture>
-    <source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp">
-    <img src="{{ '/aditya-headshot.jpeg' | relative_url }}" alt="Aditya Sarangi" loading="lazy" width="800" height="800">
-  </picture>
-  <div class="about-copy">
-    <p class="kicker">About the author</p>
-    <h2 id="about-title">Hello, I’m <em>Aditya.</em></h2>
-    <p>I write about ideas, music, culture, and the things that make me stop and look a little closer.</p>
-    <p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p>
-    <p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p>
-    <a class="text-link" href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+<section class="shelves-band" aria-labelledby="shelves-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="kicker">INDEX <span aria-hidden="true">|</span> CURATED SHELVES</p>
+      <h2 id="shelves-title" class="section-title">Four Rooms</h2>
+    </div>
+
+    <div class="contact-sheet contact-sheet-4">
+      {% for section in site.data.sections %}
+        <a class="sheet-card" href="{{ section.url | relative_url }}">
+          <div class="sheet-frame">
+            <img
+              src="{{ section.shelf_image | relative_url }}"
+              alt="{{ section.title }} — {{ section.description }}"
+              width="800"
+              height="1000"
+            >
+          </div>
+          <div class="sheet-meta">
+            <span class="micro-meta">{{ section.meta }}</span>
+            <h3 class="sheet-title">{{ section.title }} <span aria-hidden="true">↗</span></h3>
+            <p class="sheet-desc">{{ section.description }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
-<script>
-  (function () {
-    var controls = document.querySelectorAll('.view-switch button');
-    function show(view) {
-      document.getElementById('entries').classList.toggle('shelf-view', view === 'shelf');
-      controls.forEach(function (control) {
-        control.setAttribute('aria-pressed', String(control.dataset.view === view));
-      });
-    }
-    var view;
-    try { view = localStorage.getItem('writing-view'); } catch (error) {}
-    show(view === 'list' ? 'list' : 'shelf');
-    controls.forEach(function (control) {
-      control.addEventListener('click', function () {
-        show(control.dataset.view);
-        try { localStorage.setItem('writing-view', control.dataset.view); } catch (error) {}
-      });
-    });
-
-    // Keep touch scrolling native. Only show arrows on rows that actually scroll.
-    document.querySelectorAll('.shelf').forEach(function (shelf) {
-      var track = shelf.querySelector('.shelf-track');
-      if (track.children.length < 2) return;
-      var nav = shelf.querySelector('.shelf-nav');
-      var buttons = nav.querySelectorAll('button');
-      function sync() {
-        var distance = track.scrollWidth - track.clientWidth;
-        nav.hidden = distance < 2;
-        if (nav.hidden) return;
-        buttons[0].disabled = track.scrollLeft <= 1;
-        buttons[1].disabled = track.scrollLeft >= distance - 1;
-        nav.style.setProperty('--portion', track.clientWidth / track.scrollWidth);
-        nav.style.setProperty('--offset', 100 * track.scrollLeft / track.scrollWidth + '%');
-      }
-      buttons.forEach(function (button, i) {
-        button.addEventListener('click', function () {
-          var step = track.children[1].offsetLeft - track.children[0].offsetLeft;
-          track.scrollBy({ left: i ? step : -step });
-        });
-      });
-      track.addEventListener('focusin', function (event) {
-        if (!nav.hidden && event.target.matches(':focus-visible')) {
-          event.target.closest('.journal-entry').scrollIntoView({ block: 'nearest', inline: 'start' });
-        }
-      });
-      track.addEventListener('scroll', sync, { passive: true });
-      new ResizeObserver(sync).observe(track);
-    });
-  }());
-</script>

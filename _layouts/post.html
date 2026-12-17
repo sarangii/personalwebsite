@@ -6,33 +6,78 @@ layout: default
 {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
 {% assign chapter_url = '/' | append: page.category | append: '/' %}
 {% assign chapter = site.data.sections | where: 'url', chapter_url | first %}
+
+{% if page.hero_image %}
+  {% assign post_hero = page.hero_image %}
+{% else %}
+  {% case page.cover_art %}
+    {% when 'terminal' %}{% assign post_hero = '/assets/cinema/story-terminal-desk.webp' %}
+    {% when 'circuits' %}{% assign post_hero = '/assets/cinema/story-silicon-macro.webp' %}
+    {% when 'melody' %}{% assign post_hero = '/assets/cinema/story-cassette-kissaten.webp' %}
+  {% endcase %}
+{% endif %}
+
 <article class="post">
-  <a class="text-link back-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
-  <header class="post-header">
-    <p class="kicker">
-      {% if chapter %}<a href="{{ chapter.url | relative_url }}">{{ chapter.title }}</a>
-      {% else %}{{ page.category | default: 'Writing' | replace: '-', ' ' | capitalize | escape }}{% endif %}
-    </p>
-    <h1>{{ page.title | strip | escape }}</h1>
-    {% if page.description %}<p class="post-deck">{{ page.description | strip | escape }}</p>{% endif %}
-    <p class="byline">
-      <a href="{{ '/' | relative_url }}#about">{{ site.title }}</a>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
-      <span>{{ reading_minutes }}&nbsp;min&nbsp;read</span>
-      {% if page.updated %}<span>Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%d %b %Y' }}</time></span>{% endif %}
-    </p>
-  </header>
-  <div class="post-body">{{ content }}</div>
-  <footer class="post-footer">
-    <div class="post-actions">
-      <a class="text-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
-      <a class="text-link" href="mailto:aditya.sarangi65@gmail.com?subject=Reply%20to%3A%20{{ page.title | strip | url_encode }}">Reply by email ↗</a>
+  {% if post_hero %}
+    <figure class="post-hero-strip">
+      <img
+        src="{{ post_hero | relative_url }}"
+        alt=""
+        width="1200"
+        height="900"
+        fetchpriority="high"
+      >
+    </figure>
+  {% endif %}
+
+  <div class="post-shell container">
+    <div class="post-top-nav">
+      <a class="hairline-link back-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
     </div>
-    {% if page.previous or page.next %}
-      <nav class="post-nav" aria-label="More essays">
-        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Previous</small>{{ page.previous.title | strip | escape }}</a>{% endif %}
-        {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Next</small>{{ page.next.title | strip | escape }}</a>{% endif %}
-      </nav>
-    {% endif %}
-  </footer>
+
+    <header class="post-header">
+      <p class="kicker">
+        {% if chapter %}<a href="{{ chapter.url | relative_url }}">{{ chapter.title | upcase }}</a>
+        {% else %}{{ page.category | default: 'Writing' | replace: '-', ' ' | upcase | escape }}{% endif %}
+      </p>
+      <h1 class="post-title">{{ page.title | strip | escape }}</h1>
+      {% if page.description %}<p class="post-deck">{{ page.description | strip | escape }}</p>{% endif %}
+      <p class="byline micro-meta">
+        <a href="{{ '/' | relative_url }}#about">{{ site.title | upcase }}</a>
+        <span aria-hidden="true">|</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' | upcase }}</time>
+        <span aria-hidden="true">|</span>
+        <span>{{ reading_minutes }} MIN READ</span>
+        {% if page.updated %}
+          <span aria-hidden="true">|</span>
+          <span>UPDATED <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%d %b %Y' | upcase }}</time></span>
+        {% endif %}
+      </p>
+    </header>
+
+    <div class="post-body">{{ content }}</div>
+
+    <footer class="post-footer">
+      <div class="post-actions">
+        <a class="hairline-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+        <a class="hairline-link" href="mailto:aditya.sarangi65@gmail.com?subject=Reply%20to%3A%20{{ page.title | strip | url_encode }}">Reply by email <span aria-hidden="true">↗</span></a>
+      </div>
+      {% if page.previous or page.next %}
+        <nav class="post-nav" aria-label="More essays">
+          {% if page.previous %}
+            <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}">
+              <span class="micro-meta">PREVIOUS</span>
+              <span class="post-nav-title">{{ page.previous.title | strip | escape }}</span>
+            </a>
+          {% endif %}
+          {% if page.next %}
+            <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
+              <span class="micro-meta">NEXT</span>
+              <span class="post-nav-title">{{ page.next.title | strip | escape }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
+  </div>
 </article>

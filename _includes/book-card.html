@@ -1,19 +1,35 @@
 {% case include.post.cover_art %}
-  {% when 'terminal' %}{% assign art = 'terminal' %}
-  {% when 'circuits' %}{% assign art = 'processor' %}
-  {% when 'melody' %}{% assign art = 'cassette' %}
-  {% else %}{% assign art = 'rabbit-holes' %}
+  {% when 'terminal' %}{% assign story_img = '/assets/cinema/story-terminal-desk.webp' %}
+  {% when 'circuits' %}{% assign story_img = '/assets/cinema/story-silicon-macro.webp' %}
+  {% when 'melody' %}{% assign story_img = '/assets/cinema/story-cassette-kissaten.webp' %}
+  {% else %}{% assign story_img = '/assets/cinema/shelf-rabbit-holes.webp' %}
 {% endcase %}
-<article class="journal-entry">
-  <div class="entry-cover {{ art }}{% if include.post.title.size > 54 %} long-title{% endif %}">
-    <span class="edition" aria-hidden="true">Nº {% if include.number < 100 %}0{% endif %}{% if include.number < 10 %}0{% endif %}{{ include.number }}</span>
-    <h3><a class="entry-link" href="{{ include.post.url | relative_url }}">{{ include.post.title | strip | escape }}</a></h3>
-    <img class="entry-art" src="{{ '/assets/paper/' | append: art | append: '.webp' | relative_url }}" alt="" width="300" height="300"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
-    <span class="entry-meta">
-      <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' }}</time>
-      {% if include.post.category %}<span class="topic">{{ include.post.category | replace: '-', ' ' | capitalize | escape }}</span>{% endif %}
-    </span>
-    {% if include.post.description %}<span class="entry-description">{{ include.post.description | strip | escape }}</span>{% endif %}
-    <span class="entry-arrow" aria-hidden="true">→</span>
-  </div>
+{% assign words = include.post.content | number_of_words %}
+{% assign reading_minutes = words | plus: 199 | divided_by: 200 %}
+{% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
+<article class="sheet-card sheet-post">
+  <a class="sheet-card-link" href="{{ include.post.url | relative_url }}">
+    <div class="sheet-frame sheet-frame-story">
+      <img
+        src="{{ story_img | relative_url }}"
+        alt=""
+        width="1200"
+        height="900"
+        {% if forloop.index > 3 %}loading="lazy"{% endif %}
+      >
+    </div>
+    <div class="sheet-meta">
+      <p class="micro-meta">
+        <span>Nº {% if include.number < 100 %}0{% endif %}{% if include.number < 10 %}0{% endif %}{{ include.number }}</span>
+        <span aria-hidden="true">|</span>
+        <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' | upcase }}</time>
+        <span aria-hidden="true">|</span>
+        <span>{{ reading_minutes }} MIN READ</span>
+      </p>
+      <h3 class="sheet-title">{{ include.post.title | strip | escape }} <span aria-hidden="true">→</span></h3>
+      {% if include.post.description %}
+        <p class="sheet-desc">{{ include.post.description | strip | escape }}</p>
+      {% endif %}
+    </div>
+  </a>
 </article>

@@ -1,16 +1,32 @@
 - title: Rabbit holes
   url: /rabbit-holes/
   illustration: rabbit-holes
+  shelf_image: /assets/cinema/shelf-rabbit-holes.webp
+  index_num: "01"
+  chapter: I
+  meta: "01 / RABBIT HOLES"
   description: Ideas and questions worth following a little further.
 - title: Music
   url: /music/
   illustration: music
+  shelf_image: /assets/cinema/shelf-music.webp
+  index_num: "02"
+  chapter: II
+  meta: "02 / MUSIC"
   description: Sounds, songs, and the stories around them.
 - title: Collections
   url: /collections/
   illustration: collections
+  shelf_image: /assets/cinema/shelf-collections.webp
+  index_num: "03"
+  chapter: III
+  meta: "03 / COLLECTIONS"
   description: A growing assortment of things worth keeping.
 - title: Studio
   url: /transformer/
   illustration: studio
+  shelf_image: /assets/cinema/shelf-studio.webp
+  index_num: "04"
+  chapter: IV
+  meta: "04 / STUDIO"
   description: Experiments and things made along the way.
