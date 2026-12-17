@@ -5,6 +5,7 @@
   index_num: "01"
   chapter: I
   meta: "01 / RABBIT HOLES"
+  command: "ls ./rabbit-holes"
   description: Ideas and questions worth following a little further.
 - title: Music
   url: /music/
@@ -13,6 +14,7 @@
   index_num: "02"
   chapter: II
   meta: "02 / MUSIC"
+  command: "play --raag bhairavi"
   description: Sounds, songs, and the stories around them.
 - title: Collections
   url: /collections/
@@ -21,6 +23,7 @@
   index_num: "03"
   chapter: III
   meta: "03 / COLLECTIONS"
+  command: "cat ./shelf-index"
   description: A growing assortment of things worth keeping.
 - title: Studio
   url: /transformer/
@@ -29,4 +32,5 @@
   index_num: "04"
   chapter: IV
   meta: "04 / STUDIO"
+  command: "cd ./transformer"
   description: Experiments and things made along the way.

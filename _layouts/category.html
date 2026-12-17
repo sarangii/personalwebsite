@@ -2,53 +2,94 @@
 layout: default
 ---
 {% assign still = page.still_image | default: '/assets/cinema/story-terminal-desk.webp' %}
-<section class="category-hero" aria-labelledby="category-title">
-  <div class="category-split container">
-    <div class="category-intro">
-      <p class="kicker">CHAPTER {{ page.chapter }} <span aria-hidden="true">|</span> {{ page.title | upcase }}</p>
-      <h1 id="category-title" class="page-title">{{ page.title }}</h1>
-      <div class="page-deck">{{ content }}</div>
-      <a class="hairline-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+<div class="room-shell">
+  <section class="container" aria-labelledby="category-title">
+    <div class="room-hero">
+      <div>
+        <p class="kicker-clay">// CHAPTER {{ page.chapter }} · {{ page.title | upcase }}</p>
+        <h1 id="category-title" class="room-title">{{ page.title }}</h1>
+        <div class="room-deck">{{ content }}</div>
+        <div class="room-actions">
+          <a class="hairline-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+          <a class="hairline-link" href="{{ '/' | relative_url }}#rooms">All rooms</a>
+        </div>
+      </div>
+
+      <figure class="category-plate">
+        <div class="plate-frame bracket-frame">
+          <span class="corner-tl" aria-hidden="true">┌</span>
+          <span class="corner-tr" aria-hidden="true">┐</span>
+          <span class="corner-bl" aria-hidden="true">└</span>
+          <span class="corner-br" aria-hidden="true">┘</span>
+          <img
+            src="{{ still | relative_url }}"
+            alt="{{ page.title }} darkroom still-life photograph"
+            width="{{ page.still_width | default: 1200 }}"
+            height="{{ page.still_height | default: 900 }}"
+            fetchpriority="high"
+          >
+        </div>
+        <figcaption class="plate-caption micro-label">
+          CHAPTER {{ page.chapter }} <span aria-hidden="true">·</span> {{ page.title | upcase }}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {% assign entries = site.categories[page.category] %}
+  <section class="room-listing container" aria-label="{{ page.title }} entries">
+    <div class="section-marker">
+      <h2 class="section-marker-title">From the Notebook · {{ entries.size }} {% if entries.size == 1 %}Entry{% else %}Entries{% endif %}</h2>
+      {% if page.marker_sub %}
+        <p class="section-marker-sub">{{ page.marker_sub }}</p>
+      {% endif %}
     </div>
 
-    <figure class="category-plate">
-      <div class="plate-frame">
-        <img
-          src="{{ still | relative_url }}"
-          alt="{{ page.title }} still-life photograph"
-          width="{{ page.still_width | default: 1200 }}"
-          height="{{ page.still_height | default: 900 }}"
-          fetchpriority="high"
-        >
-      </div>
-      <figcaption class="plate-caption micro-meta">
-        CHAPTER {{ page.chapter }} <span aria-hidden="true">|</span> {{ page.title | upcase }}
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-{% assign entries = site.categories[page.category] %}
-{% if entries.size > 0 %}
-  <section class="category-listing" aria-label="{{ page.title }} entries">
-    <div class="container">
-      <div class="listing-header">
-        <h2 class="kicker">FROM THE NOTEBOOK <span aria-hidden="true">|</span> {{ entries.size }} {% if entries.size == 1 %}ENTRY{% else %}ENTRIES{% endif %}</h2>
-      </div>
-      <div class="contact-sheet contact-sheet-3">
+    {% if entries.size > 0 %}
+      <div class="specimen-grid-3">
         {% for post in entries %}
-          {% include book-card.html post=post number=forloop.rindex %}
+          {% include book-card.html post=post %}
         {% endfor %}
       </div>
-    </div>
+    {% else %}
+      <div class="room-empty-panel bracket-frame">
+        <span class="corner-tl" aria-hidden="true">┌</span>
+        <span class="corner-tr" aria-hidden="true">┐</span>
+        <span class="corner-bl" aria-hidden="true">└</span>
+        <span class="corner-br" aria-hidden="true">┘</span>
+        <p class="kicker-clay">// ROOM STATUS · OPEN SHELF</p>
+        <h2>A little room for what’s next.</h2>
+        <p>{{ page.empty_note | default: "Notes are still being gathered into this archive. In the meantime, explore the published essays in Rabbit Holes or step into the meditative rooms." }}</p>
+        <div class="room-actions">
+          <a class="hairline-link" href="{{ '/rabbit-holes/' | relative_url }}">Explore rabbit holes →</a>
+          <a class="hairline-link" href="{{ '/breathe/' | relative_url }}">Enter breathe room →</a>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page.extra_notes %}
+      <div class="room-notes">
+        <div class="section-marker">
+          <h2 class="section-marker-title">{{ page.extra_title | default: "Shelf Index" }}</h2>
+          {% if page.extra_sub %}
+            <p class="section-marker-sub">{{ page.extra_sub }}</p>
+          {% endif %}
+        </div>
+        <ul class="note-list">
+          {% for note in page.extra_notes %}
+            <li>
+              <span class="note-list-key">{{ note.key }}</span>
+              <span class="note-list-val">
+                {% if note.url %}
+                  <a href="{{ note.url | relative_url }}">{{ note.label }}</a> — {{ note.detail }}
+                {% else %}
+                  {{ note.detail }}
+                {% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </section>
-{% else %}
-  <section class="breather-band empty-breather surface-{{ page.breather_tone | default: 'sage' }}" aria-label="{{ page.title }} empty state">
-    <div class="breather-inner container">
-      <p class="kicker kicker-light">INTERVAL <span aria-hidden="true">|</span> CHAPTER {{ page.chapter }}</p>
-      <h2 class="breather-statement">A little room for what’s next.</h2>
-      <p class="breather-sub">Notes are still being collected here. In the meantime, explore the rabbit holes.</p>
-      <a class="hairline-link hairline-link-light" href="{{ '/rabbit-holes/' | relative_url }}">Explore rabbit holes <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-{% endif %}
+</div>

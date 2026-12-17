@@ -5,11 +5,33 @@
   {% else %}{% assign story_img = '/assets/cinema/shelf-rabbit-holes.webp' %}
 {% endcase %}
 {% assign words = include.post.content | number_of_words %}
-{% assign reading_minutes = words | plus: 199 | divided_by: 200 %}
+{% assign reading_minutes = words | plus: 199 | divided_by: 200 | floor %}
 {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
-<article class="sheet-card sheet-post">
-  <a class="sheet-card-link" href="{{ include.post.url | relative_url }}">
-    <div class="sheet-frame sheet-frame-story">
+
+{% assign sorted_posts = site.posts | sort: 'date' %}
+{% assign global_num = 1 %}
+{% for p in sorted_posts %}
+  {% if p.url == include.post.url %}
+    {% assign global_num = forloop.index %}
+  {% endif %}
+{% endfor %}
+
+<article class="specimen-card bracket-frame">
+  <span class="corner-tl" aria-hidden="true">┌</span>
+  <span class="corner-tr" aria-hidden="true">┐</span>
+  <span class="corner-bl" aria-hidden="true">└</span>
+  <span class="corner-br" aria-hidden="true">┘</span>
+
+  <div class="specimen-body">
+    <div class="specimen-meta-row">
+      <span class="specimen-index">[{% if global_num < 100 %}0{% endif %}{% if global_num < 10 %}0{% endif %}{{ global_num }}]</span>
+      <span class="specimen-tag">
+        <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' | upcase }}</time>
+        · {{ reading_minutes }} MIN
+      </span>
+    </div>
+
+    <div class="specimen-media">
       <img
         src="{{ story_img | relative_url }}"
         alt=""
@@ -18,18 +40,19 @@
         {% if forloop.index > 3 %}loading="lazy"{% endif %}
       >
     </div>
-    <div class="sheet-meta">
-      <p class="micro-meta">
-        <span>Nº {% if include.number < 100 %}0{% endif %}{% if include.number < 10 %}0{% endif %}{{ include.number }}</span>
-        <span aria-hidden="true">|</span>
-        <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d %b %Y' | upcase }}</time>
-        <span aria-hidden="true">|</span>
-        <span>{{ reading_minutes }} MIN READ</span>
-      </p>
-      <h3 class="sheet-title">{{ include.post.title | strip | escape }} <span aria-hidden="true">→</span></h3>
-      {% if include.post.description %}
-        <p class="sheet-desc">{{ include.post.description | strip | escape }}</p>
-      {% endif %}
+
+    <h3 class="specimen-title">{{ include.post.title | strip | escape }}</h3>
+    {% if include.post.description %}
+      <p class="specimen-desc">{{ include.post.description | strip | escape }}</p>
+    {% endif %}
+
+    <div class="specimen-terminal" aria-hidden="true">
+      <span class="prompt-glyph">$</span>cat ./notes{{ include.post.url | remove_first: '/' }}
     </div>
+  </div>
+
+  <a class="specimen-footer-link" href="{{ include.post.url | relative_url }}">
+    <span>Read essay</span>
+    <span aria-hidden="true">↗</span>
   </a>
 </article>

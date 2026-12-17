@@ -1,0 +1,38 @@
+---
+layout: default
+title: Sand & Tide
+description: An interactive ASCII meditation on impermanence.
+permalink: /sand/
+minimal_chrome: true
+sanctuary: sand
+sanctuary_label: sand · tide
+---
+<section class="sanctuary-page" data-sanctuary="sand" aria-label="Interactive ASCII sand and coastal tide">
+  <h1 class="sr-only">Sand &amp; Tide — Interactive ASCII Impermanence</h1>
+  <div class="sand-epigraph">
+    <p class="sand-epigraph-sub">a meditation on impermanence</p>
+    <p class="sand-epigraph-quote">Castles made of sand, fall in the sea, eventually. — Jimi Hendrix</p>
+  </div>
+
+  <div id="sand-surface" class="sanctuary-surface">
+    <canvas id="sand-canvas" class="sanctuary-canvas"></canvas>
+  </div>
+
+  <div class="sand-controls">
+    <label class="sand-control-group">
+      <span class="micro-label">size</span>
+      <input
+        id="sand-brush"
+        class="sand-range"
+        type="range"
+        min="0"
+        max="2"
+        step="1"
+        value="2"
+        aria-label="Brush size"
+      >
+    </label>
+
+    <button id="sand-clear" type="button" class="sand-clear-btn">clear</button>
+  </div>
+</section>

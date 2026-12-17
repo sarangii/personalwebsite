@@ -17,12 +17,14 @@ Publication dates are shown on each article. Use the linked articles as the prim
 {% for post in site.posts %}
 - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }} Published {{ post.date | date: '%Y-%m-%d' }}.
 {% endfor %}
-## Collections
+## Collections & Rooms
 
 - [Rabbit holes]({{ '/rabbit-holes/' | absolute_url }}): Ideas and observations.
 - [Music]({{ '/music/' | absolute_url }}): Listening notes.
 - [Collections]({{ '/collections/' | absolute_url }}): Links, quotes, books, and other things worth keeping.
 - [Transformer studio]({{ '/transformer/' | absolute_url }}): A 12-month visual manufacturing timeline of a three-phase power transformer.
+- [Breathe]({{ '/breathe/' | absolute_url }}): A quiet 4-2-6 breathing particle sanctuary.
+- [Sand & Tide]({{ '/sand/' | absolute_url }}): An interactive ASCII meditation on impermanence.
 
 ## Discovery
 

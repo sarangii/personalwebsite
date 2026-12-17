@@ -2,81 +2,120 @@
 layout: default
 description: Essays and notes by Aditya Sarangi on ideas, music, culture, and the things that pull his attention.
 ---
-<section class="hero-cinema" aria-labelledby="home-title">
-  <div class="hero-frame">
-    <img
-      class="hero-media"
-      src="{{ '/assets/cinema/hero-daikanyama.webp' | relative_url }}"
-      alt="Kyoto machiya cedar-slat and sudare architectural facade in overcast morning light"
-      width="1600"
-      height="900"
-      fetchpriority="high"
-      data-parallax="hero"
-    >
+<section class="hero-station" aria-labelledby="home-title">
+  <div class="hero-card bracket-frame">
+    <span class="corner-tl" aria-hidden="true">┌</span>
+    <span class="corner-tr" aria-hidden="true">┐</span>
+    <span class="corner-bl" aria-hidden="true">└</span>
+    <span class="corner-br" aria-hidden="true">┘</span>
+
+    <p class="hero-kicker kicker-clay">// PERSONAL JOURNAL · NOCTURNAL SIBLING</p>
+
+    <h1
+      id="home-title"
+      class="hero-cycle"
+      data-cycle-words="Curiosity.,Stillness.,Attention.,Becoming."
+    >Curiosity.</h1>
+
+    <p class="hero-state-subtitle">A curious state of mind.</p>
+
+    <p class="hero-copy">I write about ideas, music, culture, and the things that make me stop and look a little closer.</p>
+
+    <div class="hero-rule" aria-hidden="true"></div>
+
+    <p class="hero-origin">Aditya Sarangi · Baripada — Bangalore · 35mm &amp; Terminal Notes</p>
   </div>
-  <div class="hero-overlay container">
-    <div class="hero-header">
-      <h1 id="home-title" class="hero-title">{{ site.title }}</h1>
-      <p class="hero-subtitle">A curious state of mind.</p>
-    </div>
-    <p class="hero-meta micro-meta">ESSAYS, MUSIC &amp; FIELD NOTES <span aria-hidden="true">|</span> BARIPADA — BANGALORE <span aria-hidden="true">|</span> 35MM JOURNAL</p>
-  </div>
+
+  <a class="hero-scroll" href="#writing">
+    <span>Scroll for entry</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </a>
 </section>
 
-<section class="breather-band surface-sage" aria-label="Journal prologue">
-  <div class="breather-inner container">
-    <p class="kicker kicker-light">PROLOGUE <span aria-hidden="true">|</span> THE JOURNAL</p>
-    <p class="breather-statement">
-      <span>I write about ideas, music, culture,</span>
-      <span>and the things that make me stop</span>
-      <span>and look a little closer.</span>
-    </p>
-    <figure class="breather-plate">
-      <img
-        src="{{ '/assets/cinema/breather-tea-ceramic.webp' | relative_url }}"
-        alt="Speckled stoneware Japanese tea cup on cedar wood"
-        width="900"
-        height="900"
-      >
-    </figure>
-  </div>
-</section>
+<div class="home-surface">
+  <section class="home-band" aria-label="Journal prologue">
+    <div class="container">
+      <div class="section-marker">
+        <h2 class="section-marker-title">00 / Prologue</h2>
+        <p class="section-marker-sub">Between the command line and the darkroom.</p>
+      </div>
 
-<section id="writing" class="writing-band" aria-labelledby="writing-title">
-  <div class="container">
-    {% if site.posts.size > 0 %}
-      {% assign lead_post = site.posts.first %}
-      {% case lead_post.cover_art %}
-        {% when 'terminal' %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
-        {% when 'circuits' %}{% assign lead_img = '/assets/cinema/story-silicon-macro.webp' %}
-        {% when 'melody' %}{% assign lead_img = '/assets/cinema/story-cassette-kissaten.webp' %}
-        {% else %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
-      {% endcase %}
-      {% assign lead_num = site.posts.size %}
-      <div class="writing-split">
-        <figure class="writing-plate">
-          <div class="plate-frame">
+      <div class="prologue-grid">
+        <div>
+          <p class="prologue-statement">
+            A quiet sibling to my daylight journal — where <em>thirty-five millimeter</em> patience meets terminal clarity.
+          </p>
+          <p class="prologue-meta">
+            Built to sit beside the editorial print edition without shouting for attention. Read the essays slowly, step into the curated rooms, or pause in the interactive sanctuaries below.
+          </p>
+          <div class="prologue-links">
+            <a class="hairline-link" href="{{ '/breathe/' | relative_url }}">Enter breathe room →</a>
+            <a class="hairline-link" href="{{ '/sand/' | relative_url }}">Draw in coastal sand →</a>
+          </div>
+        </div>
+
+        <figure class="prologue-plate">
+          <div class="plate-frame bracket-frame">
+            <span class="corner-tl" aria-hidden="true">┌</span>
+            <span class="corner-tr" aria-hidden="true">┐</span>
+            <span class="corner-bl" aria-hidden="true">└</span>
+            <span class="corner-br" aria-hidden="true">┘</span>
             <img
-              id="writing-preview-img"
-              data-story-preview
-              src="{{ lead_img | relative_url }}"
-              alt="Editorial still-life for {{ lead_post.title | strip | escape }}"
-              width="1200"
+              src="{{ '/assets/cinema/breather-tea-ceramic.webp' | relative_url }}"
+              alt="Speckled stoneware Japanese tea cup on cedar wood"
+              width="900"
               height="900"
             >
           </div>
-          <figcaption class="plate-caption micro-meta" data-story-caption>
-            Nº {% if lead_num < 100 %}0{% endif %}{% if lead_num < 10 %}0{% endif %}{{ lead_num }} <span aria-hidden="true">|</span> {{ lead_post.date | date: '%d %b %Y' | upcase }} <span aria-hidden="true">|</span> {{ lead_post.category | default: 'journal' | replace: '-', ' ' | upcase }}
-          </figcaption>
+          <figcaption class="plate-caption micro-label">35MM STILL · STONEWARE &amp; CEDAR</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
 
-        <div class="writing-index-col">
-          <div class="section-heading">
-            <p class="kicker">LATEST WRITING <span aria-hidden="true">|</span> FIELD NOTES</p>
-            <h2 id="writing-title" class="section-title">Selected Essays</h2>
-          </div>
+  <section id="writing" class="home-band" aria-labelledby="writing-title">
+    <div class="container">
+      <div class="section-marker">
+        <h2 id="writing-title" class="section-marker-title">01 / Selected Writing</h2>
+        <p class="section-marker-sub">Essays, field notes, and questions worth following a little further.</p>
+      </div>
 
-          <ol class="essay-index" data-story-list>
+      {% if site.posts.size > 0 %}
+        {% assign lead_post = site.posts.first %}
+        {% case lead_post.cover_art %}
+          {% when 'terminal' %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
+          {% when 'circuits' %}{% assign lead_img = '/assets/cinema/story-silicon-macro.webp' %}
+          {% when 'melody' %}{% assign lead_img = '/assets/cinema/story-cassette-kissaten.webp' %}
+          {% else %}{% assign lead_img = '/assets/cinema/story-terminal-desk.webp' %}
+        {% endcase %}
+        {% assign lead_num = site.posts.size %}
+
+        <div class="writing-split">
+          <figure class="writing-plate">
+            <div class="writing-plate-inner bracket-frame">
+              <span class="corner-tl" aria-hidden="true">┌</span>
+              <span class="corner-tr" aria-hidden="true">┐</span>
+              <span class="corner-bl" aria-hidden="true">└</span>
+              <span class="corner-br" aria-hidden="true">┘</span>
+              <div class="plate-frame">
+                <img
+                  id="writing-preview-img"
+                  data-story-preview
+                  src="{{ lead_img | relative_url }}"
+                  alt="Darkroom still-life for {{ lead_post.title | strip | escape }}"
+                  width="1200"
+                  height="900"
+                >
+              </div>
+              <figcaption class="plate-caption micro-label" data-story-caption>
+                Nº {% if lead_num < 100 %}0{% endif %}{% if lead_num < 10 %}0{% endif %}{{ lead_num }} · {{ lead_post.date | date: '%d %b %Y' | upcase }} · {{ lead_post.category | default: 'journal' | replace: '-', ' ' | upcase }}
+              </figcaption>
+            </div>
+          </figure>
+
+          <ol class="essay-stack" data-story-list>
             {% for post in site.posts %}
               {% case post.cover_art %}
                 {% when 'terminal' %}{% assign story_img = '/assets/cinema/story-terminal-desk.webp' %}
@@ -85,105 +124,253 @@ description: Essays and notes by Aditya Sarangi on ideas, music, culture, and th
                 {% else %}{% assign story_img = '/assets/cinema/story-terminal-desk.webp' %}
               {% endcase %}
               {% assign words = post.content | number_of_words %}
-              {% assign reading_minutes = words | plus: 199 | divided_by: 200 %}
+              {% assign reading_minutes = words | plus: 199 | divided_by: 200 | floor %}
               {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
-              {% capture entry_num %}Nº {% if forloop.rindex < 100 %}0{% endif %}{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}{% endcapture %}
-              {% capture entry_caption %}{{ entry_num }} | {{ post.date | date: '%d %b %Y' | upcase }} | {{ post.category | default: 'journal' | replace: '-', ' ' | upcase }}{% endcapture %}
+              {% capture entry_num %}{% if forloop.rindex < 100 %}0{% endif %}{% if forloop.rindex < 10 %}0{% endif %}{{ forloop.rindex }}{% endcapture %}
+              {% capture entry_caption %}Nº {{ entry_num }} · {{ post.date | date: '%d %b %Y' | upcase }} · {{ post.category | default: 'journal' | replace: '-', ' ' | upcase }}{% endcapture %}
+
               <li
-                class="essay-row{% if forloop.first %} is-featured is-active{% endif %}"
+                class="essay-card bracket-frame{% if forloop.first %} is-active{% endif %}"
                 data-story-item
                 data-story-img="{{ story_img | relative_url }}"
-                data-story-alt="Editorial still-life for {{ post.title | strip | escape }}"
+                data-story-alt="Darkroom still-life for {{ post.title | strip | escape }}"
                 data-story-caption="{{ entry_caption | escape }}"
               >
-                <a class="essay-link" href="{{ post.url | relative_url }}">
-                  <div class="essay-meta micro-meta">
-                    <span>{{ entry_num }}</span>
-                    <span aria-hidden="true">|</span>
-                    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' | upcase }}</time>
-                    <span aria-hidden="true">|</span>
-                    <span>{{ reading_minutes }} MIN READ</span>
+                <span class="corner-tl" aria-hidden="true">┌</span>
+                <span class="corner-tr" aria-hidden="true">┐</span>
+                <span class="corner-bl" aria-hidden="true">└</span>
+                <span class="corner-br" aria-hidden="true">┘</span>
+
+                <a class="essay-card-link" href="{{ post.url | relative_url }}">
+                  <div class="essay-card-top">
+                    <span class="specimen-index">[{{ entry_num }}]</span>
+                    <span class="specimen-tag">
+                      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' | upcase }}</time>
+                      · {{ reading_minutes }} MIN READ
+                    </span>
                   </div>
-                  <h3 class="essay-title">{{ post.title | strip | escape }}</h3>
+
+                  <h3 class="essay-card-title">{{ post.title | strip | escape }}</h3>
+
                   {% if post.description %}
-                    <p class="essay-deck">{{ post.description | strip | escape }}</p>
+                    <p class="essay-card-deck">{{ post.description | strip | escape }}</p>
                   {% endif %}
-                  <span class="essay-cta">{% if forloop.first %}Read featured essay{% else %}Read essay{% endif %} <span aria-hidden="true">→</span></span>
+
+                  <div class="essay-card-bottom">
+                    <span class="essay-card-cmd" aria-hidden="true"><span>$</span>cat ./essays/{{ post.slug | default: post.cover_art | default: 'note' }}.md</span>
+                    <span>{% if forloop.first %}Read featured{% else %}Read essay{% endif %} →</span>
+                  </div>
                 </a>
               </li>
             {% endfor %}
           </ol>
         </div>
-      </div>
-    {% else %}
-      <p>New writing is on its way.</p>
-    {% endif %}
-  </div>
-</section>
+      {% else %}
+        <p class="micro-label">New writing is on its way.</p>
+      {% endif %}
+    </div>
+  </section>
 
-<section id="about" class="about-band surface-stone" aria-labelledby="about-title">
-  <div class="about-grid container">
-    <div class="about-visual">
-      <div class="about-room">
-        <img
-          src="{{ '/assets/cinema/about-room-atmosphere.webp' | relative_url }}"
-          alt="Quiet Japanese tatami and shoji room with warm wood and garden greenery"
-          width="1200"
-          height="800"
-          data-parallax="base"
-        >
+  <section id="rooms" class="home-band" aria-labelledby="rooms-title">
+    <div class="container">
+      <div class="section-marker">
+        <h2 id="rooms-title" class="section-marker-title">02 / Four Rooms &amp; Sanctuaries</h2>
+        <p class="section-marker-sub">Curated shelves, soundscapes, experiments, and quiet corners.</p>
       </div>
-      <div class="about-portrait" data-parallax="inset">
-        <picture>
-          <source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp">
-          <img
-            src="{{ '/aditya-headshot.jpeg' | relative_url }}"
-            alt="Aditya Sarangi"
-            width="800"
-            height="800"
-          >
-        </picture>
+
+      <div class="specimen-grid-2">
+        {% for section in site.data.sections %}
+          <article class="specimen-card bracket-frame">
+            <span class="corner-tl" aria-hidden="true">┌</span>
+            <span class="corner-tr" aria-hidden="true">┐</span>
+            <span class="corner-bl" aria-hidden="true">└</span>
+            <span class="corner-br" aria-hidden="true">┘</span>
+
+            <div class="specimen-body">
+              <div class="specimen-meta-row">
+                <span class="specimen-index">[{{ section.index_num }}]</span>
+                <span class="specimen-tag">CHAPTER {{ section.chapter }}</span>
+              </div>
+
+              <div class="specimen-media">
+                <img
+                  src="{{ section.shelf_image | relative_url }}"
+                  alt="{{ section.title }} — {{ section.description }}"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                >
+              </div>
+
+              <h3 class="specimen-title">{{ section.title }}</h3>
+              <p class="specimen-desc">{{ section.description }}</p>
+
+              <div class="specimen-terminal" aria-hidden="true">
+                <span class="prompt-glyph">$</span>{{ section.command }}
+              </div>
+            </div>
+
+            <a class="specimen-footer-link" href="{{ section.url | relative_url }}">
+              <span>Open {{ section.title }}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="rooms-strip" aria-label="Interactive rooms and kitchen archive">
+        <a class="sanctuary-pill bracket-frame" href="{{ '/breathe/' | relative_url }}">
+          <span class="corner-tl" aria-hidden="true">┌</span>
+          <span class="corner-tr" aria-hidden="true">┐</span>
+          <span class="corner-bl" aria-hidden="true">└</span>
+          <span class="corner-br" aria-hidden="true">┘</span>
+          <div class="sanctuary-pill-meta">
+            <span class="sanctuary-pill-kicker">05 / Sanctuary</span>
+            <span class="sanctuary-pill-title">Breathe · 4-2-6</span>
+            <span class="sanctuary-pill-desc">Particle breathing field</span>
+          </div>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="sanctuary-pill bracket-frame" href="{{ '/sand/' | relative_url }}">
+          <span class="corner-tl" aria-hidden="true">┌</span>
+          <span class="corner-tr" aria-hidden="true">┐</span>
+          <span class="corner-bl" aria-hidden="true">└</span>
+          <span class="corner-br" aria-hidden="true">┘</span>
+          <div class="sanctuary-pill-meta">
+            <span class="sanctuary-pill-kicker">06 / Impermanence</span>
+            <span class="sanctuary-pill-title">Sand · Coastal Tide</span>
+            <span class="sanctuary-pill-desc">Draw before the tide clears it</span>
+          </div>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="sanctuary-pill bracket-frame" href="{{ '/food/index_food.html' | relative_url }}">
+          <span class="corner-tl" aria-hidden="true">┌</span>
+          <span class="corner-tr" aria-hidden="true">┐</span>
+          <span class="corner-bl" aria-hidden="true">└</span>
+          <span class="corner-br" aria-hidden="true">┘</span>
+          <div class="sanctuary-pill-meta">
+            <span class="sanctuary-pill-kicker">07 / Kitchen</span>
+            <span class="sanctuary-pill-title">Food is life</span>
+            <span class="sanctuary-pill-desc">Cooking and eating notes</span>
+          </div>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
+  </section>
 
-    <div class="about-copy">
-      <p class="kicker">ABOUT <span aria-hidden="true">|</span> COLOPHON</p>
-      <h2 id="about-title" class="section-title">Hello, I’m <em>Aditya.</em></h2>
-      <div class="about-prose">
-        <p>I write about ideas, music, culture, and the things that make me stop and look a little closer.</p>
-        <p>I work in the Founder’s office of a fintech startup. Previously, I worked in the development sector at the intersection of social welfare and policy.</p>
-        <p>Grew up in Baripada. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and Bangalore.</p>
+  <section id="coordinates" class="home-band" aria-labelledby="coords-title">
+    <div class="container">
+      <div class="coordinates-grid">
+        <div>
+          <div class="section-marker">
+            <h2 id="coords-title" class="section-marker-title">03 / Personal Coordinates</h2>
+            <p class="section-marker-sub">Places, questions, aesthetics, and daily rhythms.</p>
+          </div>
+
+          <div class="coord-list">
+            <div class="coord-row">
+              <h3 class="coord-label"><span>01</span>Geography</h3>
+              <ul class="coord-items">
+                <li>Baripada</li>
+                <li>Kolkata</li>
+                <li>Cuttack</li>
+                <li>Hyderabad</li>
+                <li>Raipur</li>
+                <li>Bangalore</li>
+              </ul>
+            </div>
+
+            <div class="coord-row">
+              <h3 class="coord-label"><span>02</span>Inquiries</h3>
+              <ul class="coord-items">
+                <li>Fintech &amp; Systems</li>
+                <li>Social Welfare &amp; Policy</li>
+                <li>Silicon Architecture</li>
+                <li>Terminal Software</li>
+              </ul>
+            </div>
+
+            <div class="coord-row">
+              <h3 class="coord-label"><span>03</span>Aesthetics</h3>
+              <ul class="coord-items">
+                <li>35mm Cinema</li>
+                <li>Japanese Kissaten</li>
+                <li>Nordic Restraint</li>
+                <li>Hill Stations</li>
+              </ul>
+            </div>
+
+            <div class="coord-row">
+              <h3 class="coord-label"><span>04</span>Practice</h3>
+              <ul class="coord-items">
+                <li>Longform Essays</li>
+                <li>Raag &amp; Vinyl</li>
+                <li>Kitchen Experiments</li>
+                <li>Slow Attention</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="sculpture-stage" aria-hidden="true">
+          <pre id="ascii-sculpture" class="ascii-sculpture"></pre>
+          <p class="sculpture-caption">ORBIT · 12.9716° N, 77.5946° E</p>
+        </div>
       </div>
-      <a class="hairline-link" href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="shelves-band" aria-labelledby="shelves-title">
-  <div class="container">
-    <div class="section-heading">
-      <p class="kicker">INDEX <span aria-hidden="true">|</span> CURATED SHELVES</p>
-      <h2 id="shelves-title" class="section-title">Four Rooms</h2>
-    </div>
+  <section id="about" class="home-band" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-marker">
+        <h2 class="section-marker-title">04 / Colophon &amp; About</h2>
+        <p class="section-marker-sub">Quiet rooms, film grain, and the long path from Baripada to Bangalore.</p>
+      </div>
 
-    <div class="contact-sheet contact-sheet-4">
-      {% for section in site.data.sections %}
-        <a class="sheet-card" href="{{ section.url | relative_url }}">
-          <div class="sheet-frame">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-room bracket-frame">
+            <span class="corner-tl" aria-hidden="true">┌</span>
+            <span class="corner-tr" aria-hidden="true">┐</span>
+            <span class="corner-bl" aria-hidden="true">└</span>
+            <span class="corner-br" aria-hidden="true">┘</span>
             <img
-              src="{{ section.shelf_image | relative_url }}"
-              alt="{{ section.title }} — {{ section.description }}"
-              width="800"
-              height="1000"
+              src="{{ '/assets/cinema/about-room-atmosphere.webp' | relative_url }}"
+              alt="Quiet Japanese tatami and shoji room with warm wood and garden greenery"
+              width="1200"
+              height="800"
+              data-parallax="base"
+              loading="lazy"
             >
           </div>
-          <div class="sheet-meta">
-            <span class="micro-meta">{{ section.meta }}</span>
-            <h3 class="sheet-title">{{ section.title }} <span aria-hidden="true">↗</span></h3>
-            <p class="sheet-desc">{{ section.description }}</p>
+
+          <div class="about-portrait" data-parallax="inset">
+            <picture>
+              <source srcset="{{ '/aditya-headshot.webp' | relative_url }}" type="image/webp">
+              <img
+                src="{{ '/aditya-headshot.jpeg' | relative_url }}"
+                alt="Aditya Sarangi"
+                width="800"
+                height="800"
+                loading="lazy"
+              >
+            </picture>
           </div>
-        </a>
-      {% endfor %}
+        </div>
+
+        <div class="about-copy">
+          <h2 id="about-title" class="about-title">Hello, I’m <em>Aditya.</em></h2>
+          <div class="about-prose">
+            <p>I write about ideas, music, culture, and the things that make me stop and look a little closer.</p>
+            <p>I work in the <strong>Founder’s office of a fintech startup</strong>. Previously, I worked in the development sector at the intersection of <strong>social welfare and policy</strong>.</p>
+            <p>Grew up in <strong>Baripada</strong>. Adulted in Kolkata, Cuttack, Hyderabad, Raipur, and <strong>Bangalore</strong>.</p>
+          </div>
+          <a class="hairline-link" href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>

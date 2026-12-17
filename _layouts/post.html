@@ -2,10 +2,18 @@
 layout: default
 ---
 {% assign words = content | number_of_words %}
-{% assign reading_minutes = words | plus: 199 | divided_by: 200 %}
+{% assign reading_minutes = words | plus: 199 | divided_by: 200 | floor %}
 {% if reading_minutes < 1 %}{% assign reading_minutes = 1 %}{% endif %}
 {% assign chapter_url = '/' | append: page.category | append: '/' %}
 {% assign chapter = site.data.sections | where: 'url', chapter_url | first %}
+
+{% assign sorted_posts = site.posts | sort: 'date' %}
+{% assign global_num = 1 %}
+{% for p in sorted_posts %}
+  {% if p.url == page.url %}
+    {% assign global_num = forloop.index %}
+  {% endif %}
+{% endfor %}
 
 {% if page.hero_image %}
   {% assign post_hero = page.hero_image %}
@@ -17,32 +25,39 @@ layout: default
   {% endcase %}
 {% endif %}
 
-<article class="post">
+<article class="post post-backdrop">
   {% if post_hero %}
     <figure class="post-hero-strip">
-      <img
-        src="{{ post_hero | relative_url }}"
-        alt=""
-        width="1200"
-        height="900"
-        fetchpriority="high"
-      >
+      <div class="post-hero-frame bracket-frame">
+        <span class="corner-tl" aria-hidden="true">┌</span>
+        <span class="corner-tr" aria-hidden="true">┐</span>
+        <span class="corner-bl" aria-hidden="true">└</span>
+        <span class="corner-br" aria-hidden="true">┘</span>
+        <img
+          src="{{ post_hero | relative_url }}"
+          alt=""
+          width="1200"
+          height="900"
+          fetchpriority="high"
+        >
+      </div>
     </figure>
   {% endif %}
 
   <div class="post-shell container">
     <div class="post-top-nav">
-      <a class="hairline-link back-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
+      <a class="hairline-link" href="{{ '/' | relative_url }}#writing">← All writing</a>
     </div>
 
     <header class="post-header">
-      <p class="kicker">
-        {% if chapter %}<a href="{{ chapter.url | relative_url }}">{{ chapter.title | upcase }}</a>
+      <p class="kicker-clay">
+        // {% if chapter %}<a href="{{ chapter.url | relative_url }}" style="text-decoration: none;">{{ chapter.title | upcase }}</a>
         {% else %}{{ page.category | default: 'Writing' | replace: '-', ' ' | upcase | escape }}{% endif %}
+        · Nº {% if global_num < 100 %}0{% endif %}{% if global_num < 10 %}0{% endif %}{{ global_num }}
       </p>
       <h1 class="post-title">{{ page.title | strip | escape }}</h1>
       {% if page.description %}<p class="post-deck">{{ page.description | strip | escape }}</p>{% endif %}
-      <p class="byline micro-meta">
+      <p class="byline micro-label">
         <a href="{{ '/' | relative_url }}#about">{{ site.title | upcase }}</a>
         <span aria-hidden="true">|</span>
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' | upcase }}</time>
@@ -65,14 +80,22 @@ layout: default
       {% if page.previous or page.next %}
         <nav class="post-nav" aria-label="More essays">
           {% if page.previous %}
-            <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}">
-              <span class="micro-meta">PREVIOUS</span>
+            <a class="post-nav-link bracket-frame" href="{{ page.previous.url | relative_url }}">
+              <span class="corner-tl" aria-hidden="true">┌</span>
+              <span class="corner-tr" aria-hidden="true">┐</span>
+              <span class="corner-bl" aria-hidden="true">└</span>
+              <span class="corner-br" aria-hidden="true">┘</span>
+              <span class="micro-label">← PREVIOUS</span>
               <span class="post-nav-title">{{ page.previous.title | strip | escape }}</span>
             </a>
           {% endif %}
           {% if page.next %}
-            <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
-              <span class="micro-meta">NEXT</span>
+            <a class="post-nav-link bracket-frame" href="{{ page.next.url | relative_url }}">
+              <span class="corner-tl" aria-hidden="true">┌</span>
+              <span class="corner-tr" aria-hidden="true">┐</span>
+              <span class="corner-bl" aria-hidden="true">└</span>
+              <span class="corner-br" aria-hidden="true">┘</span>
+              <span class="micro-label">NEXT →</span>
               <span class="post-nav-title">{{ page.next.title | strip | escape }}</span>
             </a>
           {% endif %}
