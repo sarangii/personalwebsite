@@ -1,6 +1,12 @@
 ---
 layout: post
 cover_art: circuits
+featured: true
+format: Essay
+image: /assets/prints/chip.webp
+image_width: 1536
+thumbnail: /assets/prints/chip-small.webp
+hero_alt: A lone figure stands on a vast microchip beneath a vermilion sky.
 title: "The fault in NVIDIA's cores"
 date: 2026-11-12
 category: rabbit-holes

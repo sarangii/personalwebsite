@@ -1,18 +1,16 @@
 ---
 layout: default
 title: Breathe
-description: A quiet 4-2-6 breathing sanctuary.
+description: A guided breathing exercise with a four-second inhale, two-second hold and six-second exhale.
 permalink: /breathe/
 minimal_chrome: true
 sanctuary: breathe
-sanctuary_label: breathe · 4–2–6
 ---
-<section class="sanctuary-page" data-sanctuary="breathe" aria-label="Guided 4-2-6 breathing space">
-  <h1 class="sr-only">Breathe — Guided 4-2-6 Sanctuary</h1>
+<section class="sanctuary-page" aria-labelledby="breathe-title">
+  <h1 id="breathe-title" class="sr-only">Breathe</h1>
   <canvas id="breathe-canvas" class="sanctuary-canvas" aria-hidden="true"></canvas>
-
   <div class="breathe-hud">
-    <p class="breathe-phase" data-breathe-phase>inhale</p>
+    <p class="breathe-phase" data-breathe-phase aria-live="polite">Inhale</p>
     <p class="breathe-cadence">4s inhale · 2s hold · 6s exhale</p>
   </div>
 </section>

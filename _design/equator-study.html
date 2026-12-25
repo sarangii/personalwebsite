@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" id="start">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Equator to a personal journal · Aditya Sarangi</title>
+<style>
+@font-face{font-family:Newsreader;src:url(../assets/fonts/newsreader.woff2);font-display:swap}
+@font-face{font-family:Newsreader;font-style:italic;src:url(../assets/fonts/newsreader-italic.woff2);font-display:swap}
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+:root{--paper:#fbf9f3;--ink:#181713;--red:#bb3217;--rule:#bcb8ad;--soft:#605d55;--serif:Newsreader,Georgia,serif;--sans:DM,Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{width:min(91%,78rem);margin:auto;font:400 clamp(1.18rem,1.53vw,1.4rem)/1.48 var(--serif);overflow-wrap:anywhere}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.17em}
+a:hover,summary:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,footer,nav,.settings,.details-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.5rem}
+header,footer,.settings,.details-row{justify-content:space-between}
+header,footer{font:500 .91rem/1.4 var(--sans);padding:1.65rem 0}
+header a{text-decoration:none}
+header .wordmark{font:400 1.9rem/1 var(--serif);letter-spacing:-.05em}
+footer{padding-bottom:3rem;border-top:1px solid}
+.chapter,.opening{display:grid;gap:4vw;padding:clamp(2.2rem,5vw,5rem) 0;border-top:1px solid}
+.opening{grid-template-columns:1fr 1fr;align-items:center}
+.chapter{grid-template-columns:27% minmax(0,1fr)}
+h1,h2,h3,.sample{font-weight:400;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(3.6rem,7.6vw,7rem);line-height:.96;margin:.28em 0 .22em}
+h1 em{color:var(--red)}
+h2{font-size:clamp(2.35rem,3.7vw,3.8rem);margin-top:.32em}
+h3{font-size:clamp(1.85rem,2.6vw,2.7rem);margin-bottom:.48em;letter-spacing:-.033em}
+p{max-width:66ch;text-wrap:pretty}
+p+p{margin-top:1em}
+.copy>*+h3{margin-top:1.35em}
+.overline{font:650 .76rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.115em;color:var(--red)}
+.subhead{font-size:clamp(1.4rem,2.04vw,1.96rem);line-height:1.28;letter-spacing:-.012em}
+.mosaic,.plates{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.plates{gap:1.5rem 1rem;margin:1.4rem 0 2rem}
+img{width:100%;height:auto;display:block}
+figcaption,.fine,summary,.settings,table{font:450 .93rem/1.48 var(--sans)}
+figcaption,.fine{color:var(--soft)}
+figcaption{margin-top:.63rem}
+.fine{max-width:80ch}
+figure.data,.lab{margin:2rem 0;padding:1.5rem 0;border-block:1px solid var(--rule)}
+.chart{display:grid;grid-template-columns:7rem 1fr 3.6rem;align-items:center;gap:.75rem 1rem;font:550 .94rem/1.25 var(--sans);margin:.8rem 0 1.3rem}
+.bar{display:block;height:.95rem;background:#e7e4da}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar.author i{background:#df451c}
+.lab{overflow:hidden;text-align:center}
+.sample{font-size:clamp(2rem,5.6vw,5.4rem);line-height:1.15;letter-spacing:-.045em;margin-block:.3em;font-optical-sizing:none;font-variation-settings:'opsz' var(--optical, 52)}
+.settings{margin:1rem 0 .3rem}
+.settings input{max-width:100%;flex:1 1 9rem;accent-color:var(--red)}
+output{font-variant-numeric:tabular-nums;min-width:2ch}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:1.4rem}
+td,th{padding:.68rem .5rem .68rem 0;border-bottom:1px solid var(--rule)}
+td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;padding-right:0}
+th,strong{font-weight:650}
+td:first-child{max-width:12rem}
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:1.5rem 0}
+.palette div{padding:1.2rem;border:1px solid var(--rule);font-size:clamp(1.75rem,3.2vw,3.2rem);line-height:1.14;letter-spacing:-.04em}
+.palette .dark{background:#191916;color:#faf5e9;border-color:#191916}
+.palette .light{color:var(--ink)}
+.palette .dark em{color:#ff926f}.palette .light em{color:var(--red)}
+details{border-top:1px solid var(--rule)}
+details p{padding:0 0 1rem}
+summary{cursor:pointer;padding:.9rem 0;font-weight:600}
+code{font-size:.8em}
+@media(max-width:50em){
+ .chapter,.opening{grid-template-columns:1fr;gap:1.5rem}
+ .opening .mosaic{gap:.3rem}
+ h1{font-size:clamp(3.4rem,11vw,5.6rem)}
+ nav{column-gap:1rem}
+ header,footer{padding-block:1.25rem}
+}
+@media(max-width:32em){
+ .chart{grid-template-columns:5.5rem 1fr 2rem;gap:.65rem;font-size:.84rem}
+ .palette div{padding:.6rem}
+ table,figcaption{font-size:.82rem}
+ .plates{grid-template-columns:1fr}
+}
+@media print{
+ body{font-size:12pt;width:100%}
+ header nav,.settings,footer a{display:none}
+ .chapter,.opening{display:block;padding:1.6rem 0}
+ .mosaic{width:75%;margin:1rem auto}
+ .chapter aside{margin-bottom:1rem}
+ h1{font-size:48pt}
+ h2,h3{font-size:24pt;break-after:avoid}
+ figure,.settings,.lab,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#start">Aditya <i>Sarangi</i></a>
+  <nav aria-label="Design study"><a href="#reference">Equator</a><a href="#words">Headlines</a><a href="#type">Typography</a><a href="#art">Art</a><a href="#build">Build</a></nav>
+</header>
+<main>
+<section class="opening">
+  <div>
+    <p class="overline">Design study &nbsp; / &nbsp; December 2026</p>
+    <h1>A journal in <em>four inks.</em></h1>
+    <p class="subhead">What a magazine with dozens of voices can teach a site with one writer. A close reading of <a href="https://www.equator.org/">Equator</a> and the redesign of Aditya Sarangi’s personal journal.</p>
+  </div>
+  <div class="mosaic" aria-hidden="true">
+    <img src="../assets/prints/chip-small.webp" width="720" height="480" alt="">
+    <img src="../assets/prints/command-small.webp" width="720" height="480" alt="">
+    <img src="../assets/prints/editor-small.webp" width="720" height="480" alt="">
+    <img src="../assets/prints/music-small.webp" width="720" height="480" alt="">
+  </div>
+</section>
+
+<section class="chapter" id="reference">
+  <aside><p class="overline">01 &nbsp; / &nbsp; The reference</p><h2>Let a story introduce you.</h2></aside>
+  <div class="copy">
+    <h3>The first six stories do the work of an introduction.</h3>
+    <p>The first item in <a href="https://www.equator.org/">Equator’s editorial sequence</a> is a piece of reportage. A dispatch, a symposium, an essay, a memoir and a second essay follow. Long before the editors explain the publication’s position, the selection gives a reader a sample of its interests. On a personal site this suggests a useful test. Could a stranger tell what Aditya likes to think about before reaching the biography?</p>
+    <p>The old homepage asked readers to pass through a full-screen scene to reach the writing. The new one starts with a person standing on a processor. Read the headline and the small human figure becomes the argument. Thousands of circuits converge on one decision maker. The next three pictures introduce software, writing and music.</p>
+
+    <h3>Repetition gives an exception meaning.</h3>
+    <p>After those six stories, the <a href="https://www.equator.org/">homepage</a> narrows to four pieces on a theme. A photography feature interrupts the sequence. Then come eleven groups of three, with a quotation and its own forward and back controls after the fourth group. The editors’ longer letter comes near the end. Those are shifts in the time a reader is asked to spend, from scanning to looking, reading a quotation and finally sitting with an argument.</p>
+    <p>Aditya has four published pieces. One lead and one row of three are enough to show the range. After the fourth illustration the page changes pace. The Studio section gives each project a line of type, a sentence and a way in. The portrait appears only after the work. The order leaves a natural place for a personal introduction.</p>
+
+    <h3>Two ways into the same material.</h3>
+    <p>The magazine’s front page makes associations across subjects. The <a href="https://www.equator.org/articles">archive</a> presents twelve choices by form. A genre attached to a headline is a real path into that archive. The <a href="https://www.equator.org/search">search page</a> repeats the headline, writer and description structure so readers can recognize a piece they have already seen.</p>
+    <p>Here the front page makes an editorial choice. The Writing link opens the existing <i>Rabbit holes</i> archive in date order. Its three filters come from the published work. Music can lead to the same article as Writing, which avoids maintaining duplicate copies. A menu adds direct routes to the individual Studio pieces, email and RSS. Four entries are easy to scan without a search box.</p>
+
+    <h3>What the credits tell us.</h3>
+    <p>The <a href="https://www.equator.org/imprint">imprint</a> credits Ghazaal Vojdani and Julia Novitch for design, Lukas Eigler-Harding and Marcus Woodfield for development, and Yto Barrada for illustration and film. The <a href="https://www.equator.org/about">About page</a> places film, a concise purpose statement and a long manifesto in one sequence. The shift in scale starts in the writing itself.</p>
+    <p class="fine">Evidence and limits. I reviewed the live site’s extracted text, headings, links and controls on 25 December 2026. The available view did not expose its CSS, font files or rendered breakpoints. I use heading levels to describe the structure. All type specifications, line counts and colour values below apply to Aditya’s design.</p>
+  </div>
+</section>
+<section class="chapter" id="words">
+  <aside><p class="overline">02 &nbsp; / &nbsp; The language</p><h2>How long is a headline?</h2></aside>
+  <div class="copy">
+    <h3>Twenty-five of 44 titles fit into three words or fewer.</h3>
+    <p>In the <a href="https://www.equator.org/">homepage sample</a>, <i>Dusklands</i> can stand alone because a second, quieter line supplies the subject. <i>How the West Was Won</i> borrows a familiar phrase and lets the description reveal the unexpected subject of a German museum. In both cases the title has permission to withhold information. The short description beneath it, often called a deck, repays the reader’s curiosity.</p>
+    <figure class="data">
+      <p class="overline">Median length in words</p>
+      <div class="chart">
+        <span>Equator titles</span><span class="bar"><i style="width:28.57%"></i></span><span>3</span>
+        <span>Aditya’s titles</span><span class="bar author"><i style="width:47.62%"></i></span><span>5</span>
+        <span>Equator decks</span><span class="bar"><i style="width:95.24%"></i></span><span>10</span>
+        <span>Aditya’s decks</span><span class="bar author"><i style="width:100%"></i></span><span>10.5</span>
+      </div>
+      <figcaption>Words are separated by whitespace. Linked genre labels, bylines, section titles and the editors’ letter are excluded. The 44 titles range from 1 to 7 words. There are 43 decks, ranging from 3 to 27 words. The photography feature uses a contributor link in that position. Aditya’s four titles are 4, 5, 5 and 8 words long. His four descriptions are 8, 8, 13 and 21.</figcaption>
+    </figure>
+    <h3>Assign one job to each line.</h3>
+    <p>Equator’s regular listing gives the title and linked genre a second-level heading, the writer a third and the deck a fourth. A collective entry can leave the writer line empty. On the reading page the hierarchy changes. In <a href="https://www.equator.org/articles/city-of-sweat-mumbai-heat"><i>City of Sweat</i></a>, Aruna Chandrasekhar’s name sits under the primary title and Ishan Tankha’s photography receives its own credit. Location, date and credit in recurring captions help distinguish documentary evidence from the writer’s account. In <a href="https://www.equator.org/articles/standing-on-the-rubble"><i>Standing on the Rubble</i></a>, the series credit precedes the first named part. Section openings carry the rhythm there.</p>
+    <p>A single-author homepage already signs every piece with its masthead. Repeating Aditya’s name four times would spend space without helping a reader choose. Instead, each listing has a form, headline, description, date and reading time. The article restores a linked byline. Only titles and section names become headings. Dates use a written month so a visitor can read them without guessing the date convention.</p>
+    <h3>Protect the phrase a reader needs.</h3>
+    <p>In the eight-word headline, a mathematically balanced split put “text” at the end of one line and “editor” at the start of the next. Keeping the two words together makes the object of the sentence clear before the eye moves down. An optional setting in the post controls this across the site. The text in the title field stays intact.</p>
+  </div>
+</section>
+
+<section class="chapter" id="type">
+  <aside><p class="overline">03 &nbsp; / &nbsp; The type</p><h2>One name, two voices.</h2></aside>
+  <div class="copy">
+    <h3>The name is the masthead.</h3>
+    <p>The first name is upright. The surname is set in Newsreader’s drawn italic. The tall <i>S</i> starts a second gesture, and the descending <i>g</i> gives it a natural finish. Paired with the <i>y</i> in Aditya, those two descenders need air above the navigation rule. The first name is tracked at −0.054 em, the italic at −0.045 em. A slight increase in word spacing protects the join between the upright and italic forms.</p>
+    <p>The name stays live text. It has a smaller setting on reading pages, where the headline takes over. On a 390-pixel phone the story title is already larger than the signature. Keeping the menu and sound controls at either edge lets that signature remain centred.</p>
+
+    <figure class="lab">
+      <p class="overline">Newsreader &nbsp; / &nbsp; optical size</p>
+      <div id="sample" class="sample">Aditya <em>Sarangi</em></div>
+      <div class="settings"><label for="optical">Text cut</label><input id="optical" type="range" min="6" max="72" value="52" aria-label="Newsreader optical size"><label for="optical">Display cut</label><output for="optical" id="value">52</output></div>
+      <figcaption>Move the slider and watch the thin strokes, letter widths and spaces around the <i>g</i>. The font size stays fixed. The journal lets the browser set this axis according to type size.</figcaption>
+    </figure>
+    <h3>Small type needs a different drawing.</h3>
+    <p>The two local Newsreader files have an optical-size axis from 6 to 72 at a fixed regular weight. DM Sans has a weight axis from 100 to 1000. Its lowercase x-height is 50.4% of the em at the default instance, compared with Newsreader’s 42.6%. That gives the sans a useful advantage at the scale of a date or a menu item. The metadata uses a weight of 450, controls use 500 to 550, and a 650 weight gives the uppercase format label enough presence.</p>
+    <p>The short uppercase labels gain 0.105 em of space between letters. Large titles tighten by about 0.04 em. In the body the tracking returns to nearly neutral. Large type can afford tight joins. The same joins repeated through a paragraph would make it harder to separate the shapes of words.</p>
+
+    <figure>
+      <table>
+        <thead><tr><th scope="col">Type role</th><th scope="col">1440 px</th><th scope="col">390 px</th></tr></thead>
+        <tbody>
+          <tr><td>Masthead</td><td>109.4 / 109.4</td><td>35.5 / 35.5</td></tr>
+          <tr><td>Lead headline</td><td>75.6 / 74.8</td><td>46 / 45.6</td></tr>
+          <tr><td>Lead description</td><td>24.5 / 31.8</td><td>19.2 / 25</td></tr>
+          <tr><td>Secondary headline</td><td>38.9 / 40.4</td><td>24 / 25</td></tr>
+          <tr><td>Article title</td><td>80.6 / 83.9</td><td>44 / 45.8</td></tr>
+          <tr><td>Article text</td><td>23.3 / 35.6</td><td>19.6 / 30</td></tr>
+          <tr><td>Lead metadata</td><td>14 / 21</td><td>14 / 21</td></tr>
+          <tr><td>Featured label</td><td>12 / 15</td><td>12 / 15</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Each pair gives type size and line height in CSS pixels. Values come from computed styles in WebKit with a 16-pixel root size. The actual CSS uses fluid sizes between the endpoints.</figcaption>
+    </figure>
+
+    <h3>The line matters more than the column width.</h3>
+    <p>On a 1440-pixel screen the reading column stops at 664 pixels. In the NVIDIA essay, the median full line held 63 characters. At 390 pixels the column was 350 pixels wide and the median fell to 39. These are counts from the rendered text, excluding the final line of each paragraph. A line height of 1.53 gives the eye room to travel back to the start of the next line.</p>
+    <p>Longer pieces open with a vermilion initial spanning roughly two lines. The short command-line note opens in plain body type. Lists, quotations, code, inline links and captions each have their own spacing. Space Mono appears where a fixed character width has a purpose, in code and the Sand &amp; Tide drawing surface.</p>
+  </div>
+</section>
+
+<section class="chapter" id="art">
+  <aside><p class="overline">04 &nbsp; / &nbsp; The pictures</p><h2>Four colours, four arguments.</h2></aside>
+  <div class="copy">
+    <h3>Give colour a specific job.</h3>
+    <p>A <a href="https://www.hindustantimes.com/lifestyle/art-culture/its-felt-like-starting-a-band-behind-the-scenes-of-the-new-magazine-equator-101763742004643.html">launch report in Hindustan Times</a> describes flashes of fluorescent colour, red and fuchsia in Equator’s otherwise spare design. For this journal, the strongest colour changes happen when the subject changes. Each illustration has one dominant ink, with dark marks and pale paper in common.</p>
+    <div class="plates">
+      <figure>
+        <img src="../assets/prints/chip-small.webp" alt="A lone figure on a giant processor under the sun." width="720" height="480" loading="lazy">
+        <figcaption><a href="../assets/prints/chip.webp"><strong>Vermilion · NVIDIA</strong></a><br>Parallel traces converge on a solitary person. The figure is small enough to make the chip feel immense, large enough to survive a phone crop.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/prints/command-small.webp" alt="An early desktop computer in front of blue mountains." width="720" height="480" loading="lazy">
+        <figcaption><a href="../assets/prints/command.webp"><strong>Cobalt · Command line</strong></a><br>A dark prompt opens onto a mountainous landscape. The screen and the peaks stay legible even as a small square beside the title.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/prints/editor-small.webp" alt="A pencil line becomes a flock of birds against a yellow sky." width="720" height="480" loading="lazy">
+        <figcaption><a href="../assets/prints/editor.webp"><strong>Saffron · Text editor</strong></a><br>A single pencil line becomes a flock of swifts. The full article image preserves the graphite tip and the turn in the line.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/prints/music-small.webp" alt="A transistor radio against a green river valley." width="720" height="480" loading="lazy">
+        <figcaption><a href="../assets/prints/music.webp"><strong>Green · Music</strong></a><br>The antenna and the river join a private act of listening to a wider landscape. A green horizon gives this piece a different emotional register.</figcaption>
+      </figure>
+    </div>
+    <h3>What stays still around the pictures?</h3>
+    <p>A thin rule, an ivory ground and a consistent alignment. At desktop width the feature picture takes 56% of the grid and the centred text occupies the remaining space after the gutter. On phones the picture appears before the title. Secondary images move beside their headlines. The three full article spreads keep the same proportions as the lead, so the reader always gets to see the entire drawing.</p>
+    <div class="palette">
+      <div class="light">Paper<br><em>Daylight</em></div>
+      <div class="dark">Ink<br><em>After dark</em></div>
+    </div>
+    <p class="fine">On #FBF9F3, text #181713 has a contrast ratio of 17.04 to 1, secondary text #605D55 reaches 6.24 and the accent #BB3217 reaches 5.57. On #191916, text #FAF5E9 reaches 16.19, secondary text #C1BEB4 reaches 9.47 and the accent #FF926F reaches 8.05. The brighter orange sun is a decorative mark. Its twelve points reappear as the twelve folds of the breathing exercise.</p>
+    <h3>Preserve the writer’s fingerprints.</h3>
+    <p>The old site paired a coastal soundscape with terminal-inspired drawings. Both ideas belong to Aditya. You can still hear the shore by pressing the waveform, and the tide still erases drawings made of characters. Replacing the constantly moving homepage background gives those experiments a place where visitors can choose to engage with them. The writer’s own portrait, list of cities and his grandfather’s story on the food page anchor the more abstract pictures.</p>
+  </div>
+</section>
+
+<section class="chapter" id="build">
+  <aside><p class="overline">05 &nbsp; / &nbsp; The working site</p><h2>Editing the next issue.</h2></aside>
+  <div class="copy">
+    <h3>Choose a lead.</h3>
+    <p>The NVIDIA essay makes a complete opening argument. The more recent command-line entry currently comprises one short paragraph, so it leads the dated list as a note. To change the homepage, move <code>featured: true</code> to a different post. If no post is marked, the newest one leads. Article bodies, titles, publication dates and permalinks have stayed in place.</p>
+    <p>Add writing as usual in <code>_posts</code>. The optional <code>format</code> field defaults to Essay and supplies the filter labels. Add <code>image</code>, <code>hero_alt</code> and optionally a 720-pixel <code>thumbnail</code> for a new illustrated entry. The template assumes a 1200-pixel original unless <code>image_width</code> says otherwise. The optional <code>keep_together</code> field takes a short phrase from the headline. The section labels and Studio links live in <code>_data/sections.yml</code> and <code>_data/studio.yml</code>.</p>
+    <h3>What was checked.</h3>
+    <p>The local preview uses LiquidJS and Markdown-It. A WebKit render checked eleven journal pages at twelve sizes from 320 to 1920 pixels wide, plus seven sizes per page with the default font doubled. Checks covered text overflow, loaded images, navigation, Escape, colour modes and the archive filters. The writing was compared with the original files. Link checks included the separate Transformer project.</p>
+    <p>Simulated timing tested normal and reduced motion for both Studio canvases. A simulated Web Audio context tested synchronisation between the Music page and the header. Actual sound output and the native GitHub Pages build remain unverified. The offline preview supplies the Transformer data directly so it works when opened from disk. The production Transformer bundle and deployment workflow are unchanged.</p>
+    <h3>Illustration notes.</h3>
+    <p class="fine">The built-in ImageGen tool created the four digital cut prints and the small food illustration. The WebP prints live in <code>assets/prints</code>. The cup of chai lives alongside the other section illustrations in <code>assets/paper</code>. Open each entry for the generation prompt and the artwork.</p>
+    <details>
+      <summary>Terracotta · Food</summary>
+      <p class="fine"><a href="../assets/paper/chai.webp">Chai and samosas</a></p>
+      <p class="fine">Use case: illustration-story. Design one original small spot illustration, isolated on a transparent background for the food section of an Indian writer's literary journal. A charming vintage field-guide illustration of an unglazed terracotta kulhad filled to the rim with milky chai on the left, with a pair of tiny lines and a simple handpainted cream geometric motif on the red clay. At the right foreground, a little shallow, ivory enamel saucer with a simple deep green double stripe around the rim containing two golden Indian triangular samosas, crispy pastry with tiny bubbles and folded seams, two small green coriander leaves beside them. Cup taller at back left and smaller saucer at front right, edges overlapping to create one beautifully balanced compact horizontal 4:3 grouping. From a slightly high three-quarter angle, so we see the rich brown tea inside the cup. Make a few delicate wisps of translucent steam rise. Completely hand drawn in a handsome midcentury cookbook engraving style with fine dark brown pen-and-ink crosshatching, crisp black contour, little dry-brush watercolor washes, dried terracotta red, saffron yellow, bottle green and warm cream. Bold silhouette legible at small scale. A hint of loose hatched grounding shadow touching the objects. No lettering, no branding, no people, no cutlery, no scenery, no table, no background, no white sticker outline. Keep all edges and shadows inside the image with minimal clear breathing space. One cohesive, beautifully drawn composition on transparent alpha.</p>
+    </details>
+    <details>
+      <summary>Vermilion · NVIDIA</summary>
+      <p class="fine"><a href="../assets/prints/chip.webp">Article image</a> · <a href="../assets/prints/chip-small.webp">720-pixel edition</a></p>
+      <p class="fine">Use case: illustration-story. Commission an original striking editorial illustration for the opening spread of a literary magazine, accompanying an essay about the paradox of a massively parallel chip company dependent on the decisions of a single person. Wide landscape 3:2, flat full-bleed image edge to edge. The iconic image: a single TINY anonymous man in a black suit seen from behind, alone at the center of a gigantic raised square black microprocessor die like a mesa, set into a sprawling circuit board which recedes to a low horizon. Slightly elevated three-quarter view, chip corner towards the viewer, man's silhouette clearly legible against sky. The man's full body is about 17% of image height. An enormous warm pale cream disk of a sun hangs low behind him just a bit to his right in a solid saturated red-orange vermilion sky. Scattered small etched clouds. The chip has real rows of metal contacts on every side, cream engraved highlights, and a precise intricate crisscrossed city of micro circuitry, solder dots, and sweeping parallel traces that fan out from the central monolith and run out the bottom and sides of the picture. Highly graphic, clever, unforgettable, assured, rich visual metaphor. ONLY 3 printing inks, velvet black, saturated vermilion orange red and warm ivory uncoated paper. A refined 1960s linocut meets cut-paper photomontage: bold silhouettes offset with tiny fine stipples, dappled halftone charcoal textures, tactile imperfect ink, deep blacks, delicate etched cream details. No text anywhere, no typography, numbers, letters, signs, branding, logos, margins or frame, no mockup. No gradients, no glossy lighting, no 3D render. Strong asymmetry and contemplative spaciousness.</p>
+    </details>
+    <details>
+      <summary>Cobalt · Command line</summary>
+      <p class="fine"><a href="../assets/prints/command.webp">Article image</a> · <a href="../assets/prints/command-small.webp">720-pixel edition</a></p>
+      <p class="fine">Use case: illustration-story. A single exquisite original full-bleed 3:2 landscape editorial illustration for a literary magazine. Assured graphic hand-printed linocut meets midcentury risograph photomontage. Bold, dramatic and simple composition with contrast between supple, rough flat shapes and very fine engraved detail. Tiny speckled halftone textures and natural imperfect printed ink, warm paper showing through. Quietly surreal, artful and evocative. This is artwork only, absolutely no layouts, labels, branding, logos, watermark, type, border, margin or mockup. No rounded corners or gradients, no glossy 3D or airbrush. An old ivory 1980s desktop computer with a chunky, square black CRT screen and keys, seen at a slight three quarter angle quite close so it takes up most of the illustration. On the black screen there is only a single big cream command-line prompt symbol &gt;_ at top left. It sits on a tiled black floor in an impossible landscape of craggy mountains under a vast brilliant cobalt blue sky and etched ivory clouds. Some tall delicate alpine grasses cut into the side of the frame. A few cables snake away off the bottom edge. Contemplative, tactile, a strong silhouette and spacious blue background. THREE ink colors only: saturated french ultramarine blue, black and warm ivory. No letters or numbers.</p>
+    </details>
+    <details>
+      <summary>Saffron · Text editor</summary>
+      <p class="fine"><a href="../assets/prints/editor.webp">Article image</a> · <a href="../assets/prints/editor-small.webp">720-pixel edition</a></p>
+      <p class="fine">Use case: illustration-story. A single exquisite original full-bleed 3:2 landscape editorial illustration for a literary magazine. Assured graphic hand-printed linocut meets midcentury risograph photomontage. Bold, dramatic and simple composition with contrast between supple, rough flat shapes and very fine engraved detail. Tiny speckled halftone textures and natural imperfect printed ink, warm paper showing through. Quietly surreal, artful and evocative. This is artwork only, absolutely no layouts, labels, branding, logos, watermark, type, border, margin or mockup. No rounded corners or gradients, no glossy 3D or airbrush. A giant sharpened black wooden graphite pencil running diagonally from off the upper right down to the lower left, the nib writes a single confident, free, finely looping continuous black line, like a meandering river on a sunlit field of saffron yellow uncoated paper. From the other side of this curve an energetic flock of five black swifts in silhouette erupts up into the sky, each a different scale and posture. A visual metaphor for writing in solitude. Strikingly spare, with one very oversized detailed, crosshatched pencil as its bold graphic focus. Generous breathing room. ONLY three spot inks: deep sunflower yellow ochre, jet black, and cream, with a little silvery graphite engraving texture. No lettering or words.</p>
+    </details>
+    <details>
+      <summary>Green · Music</summary>
+      <p class="fine"><a href="../assets/prints/music.webp">Article image</a> · <a href="../assets/prints/music-small.webp">720-pixel edition</a></p>
+      <p class="fine">Use case: illustration-story. A single exquisite original full-bleed 3:2 landscape editorial illustration for a literary magazine. Assured graphic hand-printed linocut meets midcentury risograph photomontage. Bold, dramatic and simple composition with contrast between supple, rough flat shapes and very fine engraved detail. Tiny speckled halftone textures and natural imperfect printed ink, warm paper showing through. Quietly surreal, artful and evocative. This is artwork only, absolutely no layouts, labels, branding, logos, watermark, type, border, margin or mockup. No rounded corners or gradients, no glossy 3D or airbrush. A poetic image about Indian radio, song, and shared culture in 1988. A monumental elegant vintage Indian transistor radio in three-quarter view with long diagonal antenna and big black circular grille fills the foreground, partially embraced by big dark botanical leaves. Behind the radio flow layers of lush rolling hills, palm trees and a wide winding cream river with a very small single Indian boat, two or three soaring egrets. A humid midday sky. Simplify the composition into bold rhythmic shapes with finely etched texture like a printed record sleeve. ONLY three printing inks: deep jade green, rich black and warm cream. No letters, words or numbers. </p>
+    </details>
+  </div>
+</section>
+</main>
+<footer><a href="#start">Back to top ↑</a><span>Aditya Sarangi &nbsp; / &nbsp; Design study, 25 December 2026</span></footer>
+<script>
+const axis = document.getElementById('optical');
+const sample = document.getElementById('sample');
+const value = document.getElementById('value');
+function updateSample() {
+  sample.style.setProperty('--optical', axis.value);
+  value.value = axis.value;
+}
+axis.addEventListener('input', updateSample);
+updateSample();
+</script>
+</body>
+</html>

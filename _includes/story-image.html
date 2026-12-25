@@ -1,0 +1,16 @@
+{% assign artwork = include.story.image %}
+{% unless artwork %}
+  {% case include.story.cover_art %}
+    {% when 'terminal' %}{% assign artwork = '/assets/cinema/story-terminal-desk.webp' %}
+    {% when 'circuits' %}{% assign artwork = '/assets/cinema/story-silicon-macro.webp' %}
+    {% when 'melody' %}{% assign artwork = '/assets/cinema/story-cassette-kissaten.webp' %}
+    {% else %}{% assign artwork = '/assets/cinema/about-room-atmosphere.webp' %}
+  {% endcase %}
+{% endunless %}
+<img class="story-image" src="{{ artwork | relative_url }}"
+  {% if include.story.thumbnail %}
+  srcset="{{ include.story.thumbnail | relative_url }} 720w, {{ artwork | relative_url }} {{ include.story.image_width | default: 1200 }}w"
+  sizes="{% if include.sizes %}{{ include.sizes }}{% else %}(max-width: 760px) 30vw, (max-width: 1600px) 29vw, 456px{% endif %}"
+  {% endif %}
+  width="1200" height="800" alt="{{ include.story.hero_alt | default: '' | escape }}"
+  {% if include.priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>

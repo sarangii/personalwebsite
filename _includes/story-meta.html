@@ -1,0 +1,6 @@
+{% assign minutes = include.story.content | strip_html | number_of_words | plus: 199 | divided_by: 200 | floor | at_least: 1 %}
+<p class="story-meta">
+  <time datetime="{{ include.story.date | date_to_xmlschema }}">{{ include.story.date | date: "%-d %B %Y" }}</time>
+  <span aria-hidden="true">·</span>
+  <span>{{ minutes }} min read</span>
+</p>

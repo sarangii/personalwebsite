@@ -28,12 +28,14 @@ permalink: /:title/
 defaults:
 - scope:
     path: ""
+    type: pages
   values:
     image: /aditya-headshot.jpeg
 - scope:
     path: ""
     type: posts
   values:
+    format: Essay
     seo:
       type: BlogPosting
 - scope:

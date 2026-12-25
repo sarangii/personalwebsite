@@ -1,586 +1,162 @@
-/* Aditya Sarangi — Homepage Architecture (Coastal Futurist × 35mm Sibling) */
-
-/* Band 1: Atmospheric Centerpiece Hero */
-.hero-station {
-  position: relative;
-  min-height: clamp(540px, calc(100svh - var(--header-height)), 920px);
+/* The lead has room for two or three lines of display type. */
+.lead {
+  padding-block: var(--gap);
+  border-bottom: 1px solid var(--ink);
+}
+.lead-link {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  align-items: center;
+  gap: var(--gap);
+}
+.lead-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: clamp(48px, 8vh, 88px) 16px clamp(72px, 11vh, 108px);
   text-align: center;
+  padding-inline: 1.5%;
 }
-
-.hero-card {
+.lead h2 {
+  margin-block: .36em .26em;
+  font-size: clamp(3rem, 5.25vw, 5.3rem);
+  line-height: .99;
+  letter-spacing: -.041em;
+}
+.lead .standfirst { max-width: 32ch; text-wrap: balance; }
+.lead .story-meta { justify-content: center; margin-block: 1.15rem 2rem; }
+.read-link {
+  gap: .85rem;
+  padding-bottom: .2rem;
+  border-bottom: 1px solid;
+}
+.arrow {
   position: relative;
-  max-width: min(100%, 640px);
-  width: 100%;
-  min-width: 0;
-  padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 44px);
-  background-color: rgba(26, 26, 24, 0.34);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(43, 43, 38, 0.65);
-}
-
-:root[data-tone="paper"] .hero-card {
-  background-color: rgba(232, 228, 218, 0.45);
-}
-
-.hero-kicker {
-  margin-bottom: 18px;
-}
-
-.hero-cycle {
-  font-family: var(--mono);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 7.6vw, 5.15rem);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  color: var(--sand);
-  transition: opacity 480ms ease-in-out;
-}
-
-.hero-cycle.is-fading {
-  opacity: 0;
-}
-
-.hero-state-subtitle {
-  margin-top: 14px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-  line-height: 1.3;
-  color: var(--clay);
-}
-
-.hero-copy {
-  max-width: 44ch;
-  margin: 18px auto 0;
-  font-size: 0.875rem;
-  line-height: 1.75;
-  color: var(--sage);
-}
-
-.hero-rule {
-  width: 48px;
-  height: 1px;
-  margin: 24px auto;
-  background-color: var(--border-clay);
-}
-
-.hero-origin {
-  font-size: 0.6875rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--mist);
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: clamp(22px, 4vh, 36px);
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: var(--clay);
-  font-size: 0.625rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  transition: color 350ms var(--ease-coastal), transform 350ms var(--ease-coastal);
-}
-
-.hero-scroll:hover,
-.hero-scroll:focus-visible {
-  color: var(--sand);
-  transform: translateX(-50%) translateY(2px);
-}
-
-/* Main Glazed Surface Behind Scrollable Content */
-.home-surface {
-  position: relative;
-  background-color: var(--surface-veil);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(43, 43, 38, 0.7);
-}
-
-.home-band {
-  padding-block: clamp(64px, 8.5vw, 112px);
-}
-
-.home-band + .home-band {
-  border-top: 1px solid rgba(43, 43, 38, 0.75);
-}
-
-/* Band 2: Prologue + Daikanyama Stillness */
-.prologue-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-
-.prologue-statement {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.625rem, 3vw, 2.35rem);
-  line-height: 1.32;
-  letter-spacing: 0.01em;
-  color: var(--sand);
-  max-width: 28ch;
-}
-
-.prologue-statement em {
-  font-style: italic;
-  color: var(--clay);
-}
-
-.prologue-meta {
-  margin-top: 22px;
-  font-size: 0.84375rem;
-  line-height: 1.75;
-  color: var(--sage);
-  max-width: 48ch;
-}
-
-.prologue-links {
-  margin-top: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-
-.prologue-plate {
-  max-width: 320px;
-  margin-left: auto;
-  width: 100%;
-}
-
-.prologue-plate .plate-frame {
-  aspect-ratio: 1 / 1;
-}
-
-/* Band 3: Writing Split & Specimen List */
-.writing-split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 4vw, 48px);
-  align-items: start;
-}
-
-.prologue-grid > *,
-.writing-split > *,
-.rooms-strip > *,
-.coordinates-grid > *,
-.about-grid > * {
-  min-width: 0;
-}
-
-.writing-plate {
-  position: sticky;
-  top: calc(var(--header-height) + 28px);
-}
-
-.writing-plate-inner {
-  padding: 14px;
-}
-
-.writing-plate img.is-swapping {
-  opacity: 0.18;
-}
-
-.essay-stack {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.essay-card {
-  min-width: 0;
-  transition: border-color 450ms var(--ease-coastal), background-color 450ms var(--ease-coastal);
-}
-
-.essay-card.is-active {
-  border-color: var(--border-mist);
-  background-color: rgba(43, 43, 38, 0.4);
-}
-
-:root[data-tone="paper"] .essay-card.is-active {
-  background-color: rgba(207, 201, 188, 0.52);
-}
-
-.essay-card-link {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 20px 22px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.essay-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 14px;
-}
-
-.essay-card-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-  line-height: 1.18;
-  color: var(--sand);
-  margin-bottom: 10px;
-  transition: color 400ms var(--ease-coastal);
-}
-
-.essay-card.is-active .essay-card-title,
-.essay-card-link:hover .essay-card-title,
-.essay-card-link:focus-visible .essay-card-title {
-  color: var(--clay);
-}
-
-.essay-card-deck {
-  font-size: 0.84375rem;
-  line-height: 1.68;
-  color: var(--sage);
-  margin-bottom: 16px;
-}
-
-.essay-card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-width: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-stone);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-.essay-card-bottom > span:last-child {
-  flex-shrink: 0;
-}
-
-.essay-card.is-active .essay-card-bottom,
-.essay-card-link:hover .essay-card-bottom {
-  color: var(--sand);
-}
-
-.essay-card-cmd {
-  min-width: 0;
-  flex: 1 1 auto;
-  font-size: 0.65625rem;
-  color: var(--mist);
-  letter-spacing: 0.04em;
-  text-transform: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.essay-card-cmd span {
-  color: var(--clay);
-  margin-right: 6px;
-}
-
-/* Band 4: Four Rooms + Sanctuary Strip */
-.rooms-strip {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.sanctuary-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
-  text-decoration: none;
-  color: var(--sand);
-}
-
-.sanctuary-pill-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.sanctuary-pill-kicker {
-  font-size: 0.625rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--clay);
-}
-
-.sanctuary-pill-title {
-  font-size: 0.875rem;
-  color: var(--sand);
-  transition: color 350ms var(--ease-coastal);
-}
-
-.sanctuary-pill-desc {
-  font-size: 0.71875rem;
-  color: var(--sage);
-}
-
-.sanctuary-pill:hover .sanctuary-pill-title,
-.sanctuary-pill:focus-visible .sanctuary-pill-title {
-  color: var(--clay);
-}
-
-/* Band 5: Personal Coordinates + Live 3D ASCII Sculpture */
-.coordinates-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-
-.coord-list {
-  border-top: 1px solid var(--border-stone);
-}
-
-.coord-row {
-  display: grid;
-  grid-template-columns: minmax(140px, 175px) minmax(0, 1fr);
-  gap: 10px 24px;
-  padding-block: 20px;
-  border-bottom: 1px solid var(--border-stone);
-  align-items: baseline;
-}
-
-.coord-label {
-  font-size: 0.65625rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sand);
-  opacity: 0.82;
-}
-
-.coord-label span {
-  color: var(--clay);
-  margin-right: 10px;
-  font-weight: 400;
-}
-
-.coord-items {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-}
-
-.coord-items li {
-  font-size: 0.84375rem;
-  color: var(--sage);
-  transition: color 300ms var(--ease-coastal);
-}
-
-.coord-items li:hover {
-  color: var(--clay);
-}
-
-.coord-items li:not(:last-child)::after {
-  content: '·';
-  margin-left: 12px;
-  color: var(--mist);
-  opacity: 0.55;
-}
-
-.sculpture-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-.ascii-sculpture {
-  margin: 0;
-  max-width: 100%;
-  overflow: hidden;
-  font-family: var(--mono);
-  font-size: clamp(8.5px, 2vw, 10px);
-  line-height: 11px;
-  letter-spacing: 0.04em;
-  color: var(--sand);
-  opacity: 0.72;
-  user-select: none;
-  white-space: pre;
-  transition: opacity 600ms var(--ease-coastal);
-}
-
-.sculpture-stage:hover .ascii-sculpture {
-  opacity: 0.96;
-  color: var(--clay);
-}
-
-.sculpture-caption {
-  margin-top: 14px;
-  font-size: 0.625rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--mist);
-  text-align: center;
-}
-
-/* Band 6: About & Darkroom Tatami Layer */
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 56px);
-  align-items: center;
-}
-
-.about-visual {
-  position: relative;
-  padding-right: 28px;
-  padding-bottom: 28px;
-}
-
-.about-room {
-  overflow: hidden;
-  aspect-ratio: 3 / 2;
-  background-color: var(--dark);
-}
-
-.about-room img {
-  width: 100%;
-  height: 106%;
-  object-fit: cover;
-  filter: var(--film-filter);
-  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.03);
-  will-change: transform;
-  transition: filter 700ms var(--ease-coastal);
-}
-
-.about-portrait {
+  width: 1.6rem;
+  border-top: 1.5px solid;
+  transition: transform .2s;
+}
+.arrow::after {
+  content: "";
   position: absolute;
   right: 0;
-  bottom: 0;
-  width: clamp(148px, 36%, 224px);
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 1px solid var(--border-mist);
-  outline: 6px solid var(--dark);
-  background-color: var(--dark);
-  transform: translate3d(0, var(--parallax-y, 0px), 0);
-  will-change: transform;
+  width: .56rem;
+  height: .56rem;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateY(calc(-50% - .7px)) rotate(45deg);
 }
+.lead-link:hover .read-link { color: var(--accent); }
+.lead-link:hover .arrow { transform: translateX(.18rem); }
 
-.about-portrait picture,
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: var(--film-filter);
-  transition: transform 700ms var(--ease-coastal), filter 700ms var(--ease-coastal);
-}
-
-.about-visual:hover .about-room img,
-.about-visual:hover .about-portrait img {
-  filter: var(--film-filter-hover);
-}
-
-.about-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  line-height: 1.1;
-  color: var(--sand);
-  margin-bottom: 20px;
-}
-
-.about-title em {
-  font-style: italic;
-  color: var(--clay);
-}
-
-.about-prose {
+/* Secondary stories */
+.section-line {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 0.875rem;
-  line-height: 1.8;
-  color: var(--sage);
+  flex-wrap: wrap;
+  gap: .65rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.85rem 1.375rem;
 }
-
-.about-prose strong {
-  color: var(--sand);
-  font-weight: 400;
+.section-line h2 {
+  font-size: clamp(2rem, 3.15vw, 3.25rem);
+  padding-top: .1em;
 }
-
-.about-copy .hairline-link {
-  margin-top: 20px;
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem var(--gap);
+  padding-bottom: var(--section-pad);
 }
-
-/* Responsive Adjustments */
-@media (max-width: 960px) {
-  .prologue-grid,
-  .writing-split,
-  .coordinates-grid,
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .prologue-plate {
-    margin-left: 0;
-  }
-
-  .writing-plate {
-    position: static;
-  }
-
-  .rooms-strip {
-    grid-template-columns: 1fr;
-  }
+.story a { display: block; }
+.story h3 {
+  font-size: clamp(1.9rem, 2.7vw, 2.75rem);
+  margin-block: .68rem;
+  transition: color .2s;
 }
+.story a:hover h3, .studio-links a:hover h3 { color: var(--accent); }
+.story .eyebrow { margin-top: 1.5rem; display: flex; }
+.story .standfirst { font-size: clamp(1.125rem, 1.48vw, 1.375rem); line-height: 1.32; }
+.story .story-meta { margin-top: 1rem; }
 
-@media (max-width: 640px) {
-  .coord-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .about-visual {
-    padding-right: 18px;
-    padding-bottom: 20px;
-  }
-
-  .about-portrait {
-    width: clamp(120px, 38%, 172px);
-    outline-width: 4px;
-  }
+/* An index of experiments */
+.studio {
+  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  padding-block: var(--section-pad);
 }
+.studio-heading img { margin-top: 2rem; width: min(67%, 13rem); }
+.studio-links a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+}
+.studio-links a + a { padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.studio-links a:not(:last-child) { padding-bottom: 1.6rem; }
+.studio-links h3 { font-size: clamp(2rem, 2.9vw, 3rem); transition: color .2s; }
+.studio-links p { margin-top: .35rem; font-size: 1.15rem; }
+.studio-links span { font: 400 1.8rem/1 var(--sans); grid-column: 2; grid-row: 1 / 3; }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-room img,
-  .about-portrait {
-    transform: none !important;
-    will-change: auto;
-  }
+/* Author */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, min(34%, 21rem)) minmax(0, 39rem);
+  justify-content: center;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+  border-top: 1px solid var(--ink);
+  padding-block: var(--section-pad);
+}
+.about img { aspect-ratio: 1; object-fit: cover; filter: grayscale(1) sepia(.14); }
+.about-copy h2 { font-size: clamp(3rem, 5vw, 5rem); }
+.about-copy p { margin-top: 1rem; font-size: clamp(1.23rem, 1.63vw, 1.55rem); line-height: 1.36; }
+.about-copy a { margin-top: 1.5rem; color: var(--accent); }
+.about-copy a:hover { text-decoration: underline; text-underline-offset: .24em; }
+
+@container journal (47.5rem < width <= 62.5rem) {
+  .lead-link { grid-template-columns: 51% 1fr; }
+  .lead .story-image { aspect-ratio: 1.13; }
+  .lead h2 { font-size: 5.6vw; }
+  .lead .standfirst { font-size: 1.17rem; }
+  .lead .story-meta { margin-block: .85rem 1.2rem; }
+}
+@container journal (max-width: 47.5rem) {
+  .lead { padding-block: 1.25rem 2.15rem; }
+  .lead-link, .stories { grid-template-columns: 1fr; }
+  .lead-copy { padding-inline: 0; }
+  .lead h2 { font-size: min(17vw, clamp(2.65rem, 11.8vw, 4.3rem)); }
+  .lead .standfirst { font-size: clamp(1.2rem, 4.6vw, 1.4rem); }
+  .lead .story-meta { margin-block: .95rem 1.25rem; }
+  .section-line { padding-block: 1.35rem 1.15rem; }
+  .section-line .text-link { font-size: .895rem; }
+  .stories { gap: 2rem; }
+  .story a { display: grid; grid-template-columns: 30% 1fr; column-gap: 1.2rem; }
+  .story .eyebrow { margin: 0; }
+  .story h3 { font-size: clamp(1.5rem, 5.5vw, 2.25rem); margin-block: .5rem; }
+  .story .story-image { aspect-ratio: 1; grid-row: 1 / 5; }
+  .story .standfirst { font-size: 1rem; }
+  .story .story-meta { margin-top: .65rem; font-size: .8rem; gap: .35rem; }
+  .studio, .about { grid-template-columns: 1fr; }
+  .studio-heading { display: flex; align-items: center; justify-content: space-between; }
+  .studio-heading img { width: min(6.5rem, 30%); margin: 0; }
+  .studio-links p { font-size: 1.1rem; }
+  .about { gap: 1.65rem; }
+  .about picture { width: 9rem; }
+}
+.page-home main > .wrap { container-type: inline-size; }
+@container (max-width: 17.9rem) {
+  .story a { display: block; }
+  .story .story-image { aspect-ratio: 3 / 2; margin-bottom: .85rem; }
+  .studio-heading img, .studio-links span { display: none; }
+  .studio-links a { display: block; }
+  .studio-heading h2, .about-copy h2 { font-size: min(2.7rem, 17vw); }
+  .about picture { max-width: 70%; }
+}
+@container journal (max-width: 32.5rem) {
+  .story a { column-gap: 1rem; }
+  .story .standfirst { display: none; }
+  .story .story-meta { margin-top: 0; font-size: .76rem; }
+  .story .eyebrow { font-size: .65rem; }
 }

@@ -1,6 +1,11 @@
 ---
 layout: post
 cover_art: terminal
+format: Essay
+image: /assets/prints/editor.webp
+thumbnail: /assets/prints/editor-small.webp
+keep_together: text editor
+hero_alt: A flock of swifts takes flight from a pencil line.
 category: rabbit-holes
 date: 2026-12-14
 title: "Why I created text editor on my terminal? "

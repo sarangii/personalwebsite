@@ -1,6 +1,10 @@
 ---
 layout: post
 cover_art: melody
+format: Music
+image: /assets/prints/music.webp
+thumbnail: /assets/prints/music-small.webp
+hero_alt: A transistor radio beside a winding river in the hills.
 title: "On Mile Sur Mera Tumahara"
 slug: on-mile-sur-mera-tumahara
 date: 2026-06-01

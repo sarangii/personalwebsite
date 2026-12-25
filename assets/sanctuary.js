@@ -5,7 +5,32 @@
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isPaperTone = () => document.documentElement.getAttribute('data-tone') === 'paper';
 
-  /* 1. Guided 4-2-6 Breathing Sanctuary (/breathe/) */
+  // Keep a single frame pending. With reduced motion only input and phase changes redraw the canvas.
+  function scheduleCanvas(draw, resize) {
+    let frame;
+    let timer;
+    function requestDraw() {
+      if (frame) return;
+      window.clearTimeout(timer);
+      frame = window.requestAnimationFrame(now => {
+        frame = null;
+        const nextChange = draw(now);
+        if (!reducedMotionQuery.matches) requestDraw();
+        else if (nextChange) timer = window.setTimeout(requestDraw, nextChange);
+      });
+    }
+    window.addEventListener('resize', () => {
+      resize();
+      requestDraw();
+    });
+    reducedMotionQuery.addEventListener('change', requestDraw);
+    window.addEventListener('aditya:tonechange', requestDraw);
+    resize();
+    requestDraw();
+    return requestDraw;
+  }
+
+  // Breathe
   const breatheCanvas = document.getElementById('breathe-canvas');
   const breathePhaseNode = document.querySelector('[data-breathe-phase]');
 
@@ -16,20 +41,14 @@
       const holdSec = 2;
       const exhaleSec = 6;
       const totalSec = inhaleSec + holdSec + exhaleSec;
-      const particles = [];
-      const count = 200;
-
-      for (let i = 0; i < count; i += 1) {
-        particles.push({
-          angle: Math.random() * Math.PI * 2,
-          baseRadius: 0.7 + Math.random() * 0.6,
-          speed: 0.0003 + Math.random() * 0.0008,
-          size: 1.5 + Math.random() * 3,
-          opacity: 0.3 + Math.random() * 0.7,
-          wobble: Math.random() * Math.PI * 2,
-          wobbleSpeed: 0.001 + Math.random() * 0.002,
-        });
+      // The twelve rays of the journal's sun become a set of engraved contours.
+      const contour = new Path2D();
+      for (let i = 0; i <= 360; i++) {
+        const angle = i * Math.PI / 180;
+        const radius = 1 + .045 * Math.cos(12 * angle) + .014 * Math.sin(5 * angle);
+        contour.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
       }
+      contour.closePath();
 
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -38,9 +57,6 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      resize();
-      window.addEventListener('resize', resize);
-
       const start = performance.now();
       let lastLabel = 'inhale';
 
@@ -48,95 +64,64 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
         const paper = isPaperTone();
-        const elapsed = reducedMotionQuery.matches ? 2.5 : ((now - start) / 1000) % totalSec;
+        const elapsed = ((now - start) / 1000) % totalSec;
 
-        let scale = 0.7;
+        let scale;
         let phase = 'inhale';
         if (elapsed < inhaleSec) {
-          phase = 'inhale';
-          const t = elapsed / inhaleSec;
-          scale = 0.4 + 0.6 * (1 - Math.pow(1 - t, 3));
+          const t = Math.max(0, elapsed) / inhaleSec;
+          scale = t * t * (3 - 2 * t);
         } else if (elapsed < inhaleSec + holdSec) {
           phase = 'hold';
           scale = 1;
         } else {
           phase = 'exhale';
           const t = (elapsed - inhaleSec - holdSec) / exhaleSec;
-          scale = 1 - 0.6 * (t * t * (3 - 2 * t));
+          scale = 1 - t * t * (3 - 2 * t);
         }
 
         if (breathePhaseNode && phase !== lastLabel) {
           lastLabel = phase;
-          breathePhaseNode.textContent = phase;
+          breathePhaseNode.textContent = phase[0].toUpperCase() + phase.slice(1);
         }
 
-        ctx.fillStyle = paper ? '#e8e4da' : '#1a1a18';
-        ctx.fillRect(0, 0, w, h);
-
-        const cx = w / 2;
-        const cy = h / 2;
-        const radius = Math.min(w, h) * 0.25;
-        const clayRgb = paper ? '158, 83, 54' : '196, 127, 98';
-        const sandRgb = paper ? '26, 26, 24' : '227, 224, 215';
-
-        const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * scale * 1.5);
-        halo.addColorStop(0, `rgba(${clayRgb}, 0.16)`);
-        halo.addColorStop(0.5, `rgba(${clayRgb}, 0.05)`);
-        halo.addColorStop(1, `rgba(${clayRgb}, 0)`);
-        ctx.fillStyle = halo;
-        ctx.fillRect(0, 0, w, h);
-
-        for (const p of particles) {
-          if (!reducedMotionQuery.matches) {
-            p.angle += p.speed;
-            p.wobble += p.wobbleSpeed;
-          }
-          const offset = Math.sin(p.wobble) * 15;
-          const r = radius * scale * p.baseRadius + offset;
-          const px = cx + Math.cos(p.angle) * r;
-          const py = cy + Math.sin(p.angle) * r;
-          const alpha = p.opacity * (0.6 + scale * 0.4);
-
-          const pg = ctx.createRadialGradient(px, py, 0, px, py, p.size * 3);
-          pg.addColorStop(0, `rgba(${sandRgb}, ${alpha})`);
-          pg.addColorStop(0.4, `rgba(${clayRgb}, ${alpha * 0.5})`);
-          pg.addColorStop(1, `rgba(${clayRgb}, 0)`);
-
-          ctx.beginPath();
-          ctx.arc(px, py, p.size * 2, 0, Math.PI * 2);
-          ctx.fillStyle = pg;
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(px, py, p.size * 0.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${sandRgb}, ${alpha})`;
-          ctx.fill();
-        }
-
-        const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, 30 * scale);
-        core.addColorStop(0, `rgba(${sandRgb}, 0.28)`);
-        core.addColorStop(0.5, `rgba(${clayRgb}, 0.12)`);
-        core.addColorStop(1, `rgba(${clayRgb}, 0)`);
-        ctx.fillStyle = core;
+        if (reducedMotionQuery.matches) scale = .65;
+        ctx.clearRect(0, 0, w, h);
+        const maxRadius = Math.min(w * .39, h * .247);
+        const radius = maxRadius * (.44 + .56 * scale);
+        const rings = Math.min(42, Math.max(18, Math.round(maxRadius / 6)));
+        ctx.save();
+        ctx.translate(w / 2, h * .45);
+        ctx.strokeStyle = ctx.fillStyle = paper ? '#d73d16' : '#ff8a5e';
         ctx.beginPath();
-        ctx.arc(cx, cy, 30 * scale, 0, Math.PI * 2);
+        ctx.arc(0, 0, radius * .22, 0, Math.PI * 2);
         ctx.fill();
-
-        if (!reducedMotionQuery.matches) {
-          window.requestAnimationFrame(tick);
+        for (let i = 0; i < rings; i++) {
+          const t = i / (rings - 1);
+          const r = radius * (.26 + .74 * t);
+          ctx.save();
+          ctx.rotate(t * (1.5 - .65 * scale));
+          ctx.scale(r, r);
+          ctx.globalAlpha = .98 - .44 * t;
+          ctx.lineWidth = (1.65 - t * .85) / r;
+          ctx.stroke(contour);
+          ctx.restore();
         }
+        ctx.restore();
+
+        const boundary = phase === 'inhale' ? inhaleSec : phase === 'hold' ? inhaleSec + holdSec : totalSec;
+        return Math.ceil((boundary - elapsed) * 1000);
       };
 
-      window.requestAnimationFrame(tick);
-      window.addEventListener('aditya:tonechange', () => {
-        if (reducedMotionQuery.matches) window.requestAnimationFrame(tick);
-      });
+      scheduleCanvas(tick, resize);
     }
   }
 
-  /* 2. Interactive ASCII Sand & Coastal Tide Canvas (/sand/) */
+  // Sand & Tide
+  const guide = document.querySelector('.sand-guide');
   const sandCanvas = document.getElementById('sand-canvas');
   const sandSurface = document.getElementById('sand-surface');
+  const sandQuote = document.querySelector('.sand-epigraph');
   const brushSlider = document.getElementById('sand-brush');
   const clearBtn = document.getElementById('sand-clear');
 
@@ -148,11 +133,10 @@
       const SAND_CHARS = ['@', '#', '8', '&', '%', '$', 'X', 'W', 'M', 'Q', '*', '~', '·', '°'];
       const WAVE_CHARS = ['~', '≈', '-', '=', '·', '°', '∿', '∼'];
       const TIDE_PERIOD = 20000;
-      const MAX_TIDE_REACH = 0.75;
 
       let grid = [];
       let state = { cols: 0, rows: 0, width: 0, height: 0 };
-      let pointer = { x: 0, y: 0, isDown: false };
+      const pointer = { x: 0, y: 0 };
       let brushSize = brushSlider ? Number(brushSlider.value) : 2;
 
       const makeGrid = (cols, rows) =>
@@ -168,21 +152,23 @@
 
         const cols = Math.ceil(w / CELL);
         const rows = Math.ceil(h / CELL);
-        state = { cols, rows, width: w, height: h };
+        const shore = Math.max(h * .22, sandQuote.getBoundingClientRect().bottom + CELL * 2);
+        state = { cols, rows, width: w, height: h, shore };
         if (grid.length !== rows || (grid[0] && grid[0].length !== cols)) {
           grid = makeGrid(cols, rows);
+          pointer.x = w / 2;
+          pointer.y = h / 2;
         }
       };
 
       const paintSand = () => {
-        const rect = sandCanvas.getBoundingClientRect();
-        const cx = Math.floor((pointer.x - rect.left) / CELL);
-        const cy = Math.floor((pointer.y - rect.top) / CELL);
+        const cx = Math.floor(pointer.x / CELL);
+        const cy = Math.floor(pointer.y / CELL);
         for (let dy = -brushSize; dy <= brushSize; dy += 1) {
           for (let dx = -brushSize; dx <= brushSize; dx += 1) {
             const gx = cx + dx;
             const gy = cy + dy;
-            if (gx >= 0 && gx < state.cols && gy >= 0 && gy < state.rows && Math.random() > 0.25) {
+            if (gx >= 0 && gx < state.cols && gy >= 0 && gy < state.rows && (brushSize === 0 || Math.random() > 0.25)) {
               grid[gy][gx] = {
                 char: SAND_CHARS[Math.floor(Math.random() * SAND_CHARS.length)],
                 opacity: 0.8 + Math.random() * 0.2,
@@ -194,81 +180,27 @@
         }
       };
 
-      const updatePointer = (event) => {
-        if (event.touches && event.touches[0]) {
-          pointer.x = event.touches[0].clientX;
-          pointer.y = event.touches[0].clientY;
-        } else {
-          pointer.x = event.clientX;
-          pointer.y = event.clientY;
-        }
-      };
-
-      sandSurface.addEventListener('mousedown', (e) => {
-        pointer.isDown = true;
-        updatePointer(e);
-        paintSand();
-      });
-      sandSurface.addEventListener('mousemove', (e) => {
-        updatePointer(e);
-        if (pointer.isDown) paintSand();
-      });
-      window.addEventListener('mouseup', () => {
-        pointer.isDown = false;
-      });
-      sandSurface.addEventListener(
-        'touchstart',
-        (e) => {
-          pointer.isDown = true;
-          updatePointer(e);
-          paintSand();
-        },
-        { passive: true }
-      );
-      sandSurface.addEventListener(
-        'touchmove',
-        (e) => {
-          updatePointer(e);
-          if (pointer.isDown) paintSand();
-        },
-        { passive: true }
-      );
-      window.addEventListener('touchend', () => {
-        pointer.isDown = false;
-      });
-
-      if (brushSlider) {
-        brushSlider.addEventListener('input', (e) => {
-          brushSize = Number(e.target.value);
-        });
-      }
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          grid = makeGrid(state.cols, state.rows);
-        });
-      }
-
       const drawSand = (now) => {
-        const { width, height, cols, rows } = state;
-        if (cols === 0 || rows === 0) {
-          window.requestAnimationFrame(drawSand);
-          return;
-        }
+        const { width, height, cols, rows, shore } = state;
+        if (cols === 0 || rows === 0) return;
 
         const paper = isPaperTone();
-        const progress = reducedMotionQuery.matches ? 0.06 : (now % TIDE_PERIOD) / (TIDE_PERIOD * 0.6);
+        if (reducedMotionQuery.matches) now = 0;
+        const progress = (now % TIDE_PERIOD) / (TIDE_PERIOD * 0.6);
         const tide = progress <= 1 ? Math.pow(Math.sin(progress * Math.PI), 2) : 0;
-        const baseWaveY = height - tide * height * MAX_TIDE_REACH;
+        const lowWater = height - CELL * 5;
+        const baseWaveY = lowWater - tide * (lowWater - shore);
+        const wave = Array.from({ length: cols }, (_, c) =>
+          Math.max(shore, baseWaveY + Math.sin(c * .15 + now * .002) * 18 + Math.sin(c * .05 - now * .001) * 12));
 
-        ctx.fillStyle = paper ? '#e8e4da' : '#1a1a18';
-        ctx.fillRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.font = `${FONT_SIZE}px "Space Mono", monospace`;
 
         const half = CELL / 2;
-        const c1 = paper ? [74, 86, 75] : [138, 154, 138];
-        const c2 = paper ? [158, 83, 54] : [196, 127, 98];
+        const c1 = paper ? [27, 25, 20] : [248, 240, 225];
+        const c2 = paper ? [187, 50, 23] : [255, 146, 111];
 
         let hasMarks = false;
         for (let r = 0; r < rows; r += 1) {
@@ -277,10 +209,7 @@
             const cell = grid[r] && grid[r][c];
             if (!cell) continue;
             const px = c * CELL + half;
-            const waveOffset =
-              Math.sin(c * 0.15 + now * 0.003) * 20 +
-              Math.sin(c * 0.05 - now * 0.001) * 15;
-            if (py > baseWaveY + waveOffset + 8) {
+            if (py > wave[c] + 8) {
               grid[r][c] = null;
               continue;
             }
@@ -298,47 +227,56 @@
           }
         }
 
-        // Animated Coastal Foam & Waterline
+        // The same waterline erases the marks and places the foam.
         for (let c = 0; c < cols; c += 1) {
-          const waveOffset =
-            Math.sin(c * 0.15 + now * 0.003) * 20 +
-            Math.sin(c * 0.05 - now * 0.001) * 15;
-          const startRow = Math.floor((baseWaveY + waveOffset) / CELL);
-          if (startRow < rows) {
-            const px = c * CELL + half;
-            for (let r = Math.max(0, startRow); r < rows; r += 1) {
-              const depth = r - startRow;
-              if (depth < 4) {
-                const ch = WAVE_CHARS[Math.abs((c + r + Math.floor(now / 100)) % WAVE_CHARS.length)];
-                if (depth === 0) {
-                  ctx.fillStyle = paper ? 'rgba(26, 26, 24, 0.72)' : 'rgba(227, 224, 215, 0.8)';
-                } else if (depth === 1) {
-                  ctx.fillStyle = paper ? 'rgba(74, 86, 75, 0.55)' : 'rgba(138, 154, 138, 0.6)';
-                } else {
-                  ctx.fillStyle = paper ? 'rgba(100, 107, 103, 0.35)' : 'rgba(74, 80, 77, 0.4)';
-                }
-                ctx.fillText(ch, px, r * CELL + half);
-              }
-            }
+          const px = c * CELL + half;
+          for (let depth = 0; depth < 7; depth++) {
+            const y = wave[c] + depth * CELL;
+            if (y > height + half) break;
+            const ch = WAVE_CHARS[(c + depth + Math.floor(now / 230)) % WAVE_CHARS.length];
+            ctx.fillStyle = paper ? '#155751' : '#95d8ce';
+            ctx.globalAlpha = .92 * Math.pow(.74, depth);
+            ctx.fillText(ch, px, y);
           }
         }
-
-        if (!hasMarks && tide < 0.12) {
-          ctx.font = '12px "Space Mono", monospace';
-          ctx.fillStyle = paper ? 'rgba(74, 86, 75, 0.55)' : 'rgba(138, 154, 138, 0.55)';
-          ctx.textAlign = 'center';
-          ctx.fillText('draw in the sand', width / 2, height / 2);
-          ctx.fillText('the tide will wash it away', width / 2, height / 2 + 20);
-        }
-
-        if (!reducedMotionQuery.matches) {
-          window.requestAnimationFrame(drawSand);
-        }
+        ctx.globalAlpha = 1;
+        guide.hidden = hasMarks || tide >= 0.38;
       };
 
-      resizeSand();
-      window.addEventListener('resize', resizeSand);
-      window.requestAnimationFrame(drawSand);
+      const redraw = scheduleCanvas(drawSand, resizeSand);
+      const drawAtPointer = event => {
+        const rect = sandCanvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        paintSand();
+        redraw();
+      };
+
+      sandCanvas.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        sandCanvas.setPointerCapture(event.pointerId);
+        drawAtPointer(event);
+      });
+      sandCanvas.addEventListener('pointermove', event => {
+        if (sandCanvas.hasPointerCapture(event.pointerId)) drawAtPointer(event);
+      });
+      sandCanvas.addEventListener('keydown', event => {
+        const steps = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+        if (!steps[event.key]) return;
+        event.preventDefault();
+        const [dx, dy] = steps[event.key];
+        pointer.x = Math.min(state.width - 1, Math.max(0, pointer.x + dx * CELL));
+        pointer.y = Math.min(state.height - 1, Math.max(0, pointer.y + dy * CELL));
+        paintSand();
+        redraw();
+      });
+      brushSlider.addEventListener('input', () => {
+        brushSize = Number(brushSlider.value);
+      });
+      clearBtn.addEventListener('click', () => {
+        grid = makeGrid(state.cols, state.rows);
+        redraw();
+      });
     }
   }
 })();

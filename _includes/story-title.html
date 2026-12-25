@@ -1,0 +1,7 @@
+{%- assign headline = include.story.title | strip | escape | replace: "&#39;", "’" -%}
+{%- if include.story.keep_together -%}
+  {%- assign phrase = include.story.keep_together | escape | replace: "&#39;", "’" -%}
+  {%- assign phrase_set = phrase | replace: ' ', '&nbsp;' -%}
+  {%- assign headline = headline | replace: phrase, phrase_set -%}
+{%- endif -%}
+{{- headline -}}
