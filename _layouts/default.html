@@ -6,11 +6,11 @@
   <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/newsreader-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=journal-1">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v=curiosity-1">
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=journal-1">
+    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v=curiosity-1">
   {% endif %}
-  <link rel="icon" href="{{ '/assets/monogram.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/journal-sun.svg' | relative_url }}" type="image/svg+xml">
   {% seo %}
   {% feed_meta %}
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -23,9 +23,9 @@
       }
     } catch (error) {}
   </script>
-  <script src="{{ '/assets/editorial.js' | relative_url }}?v=journal-1" defer></script>
+  <script src="{{ '/assets/editorial.js' | relative_url }}?v=curiosity-1" defer></script>
   {% if page.sanctuary %}
-    <script src="{{ '/assets/sanctuary.js' | relative_url }}?v=journal-1" defer></script>
+    <script src="{{ '/assets/sanctuary.js' | relative_url }}?v=curiosity-1" defer></script>
   {% endif %}
 </head>
 <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' %} page-home{% endif %}{% if page.minimal_chrome %} page-sanctuary{% endif %}">
@@ -37,6 +37,27 @@
         <a class="back-link" href="{{ '/' | relative_url }}#rooms">← Studio</a>
         <p class="room-name">{{ page.title | escape }}</p>
       {% else %}
+        <a class="nameplate" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+          <img src="{{ '/assets/journal-sun.svg' | relative_url }}" width="42" height="42" alt="">
+          <span>Aditya <em>Sarangi</em></span>
+        </a>
+        <nav class="sections" aria-label="Sections">
+          {% for item in site.data.sections %}
+            <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+
+      <div class="tools">
+        <button type="button" data-audio-toggle class="sound" aria-label="Ambient coastal sound" aria-pressed="false" title="Play ambient coastal sound">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="tone" data-tone-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      {% unless page.minimal_chrome %}
+        <a class="contact-link" href="mailto:aditya.sarangi65@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
         <details class="menu" data-menu>
           <summary><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></summary>
           <nav class="menu-index" aria-label="Site index">
@@ -53,27 +74,8 @@
             </div>
           </nav>
         </details>
-        {% if page.url == '/' %}<h1 class="nameplate">{% else %}<div class="nameplate">{% endif %}
-          <a href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">Aditya <em>Sarangi</em></a>
-        {% if page.url == '/' %}</h1>{% else %}</div>{% endif %}
-      {% endif %}
-
-      <div class="tools">
-        <button type="button" data-audio-toggle class="sound" aria-label="Ambient coastal sound" aria-pressed="false" title="Play ambient coastal sound">
-          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        </button>
-        <button type="button" class="tone" data-tone-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
+      {% endunless %}
     </div>
-    {% unless page.minimal_chrome %}
-      <nav class="sections" aria-label="Sections">
-        {% for item in site.data.sections %}
-          <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
-        {% endfor %}
-      </nav>
-    {% endunless %}
   </header>
 
   <main id="main">{{ content }}</main>

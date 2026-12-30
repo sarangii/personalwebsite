@@ -1,0 +1,22 @@
+<svg class="studio-art" viewBox="0 0 240 132" width="240" height="132" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+  {% case include.piece %}
+    {% when '/transformer/' %}
+      <rect x="43" y="24" width="154" height="84" rx="14" stroke-width="8"/>
+      <path d="M120 24v84" stroke-width="8"/>
+      {% for x in (0..2) %}
+        <g transform="translate({{ x | times: 77 | plus: 43 }} 66)">
+          {% for y in (0..8) %}
+            <ellipse rx="30" ry="9" cy="{{ y | times: 6 | minus: 24 }}" fill="var(--studio-paper)"/>
+          {% endfor %}
+        </g>
+      {% endfor %}
+    {% when '/breathe/' %}
+      {% for i in (0..11) %}
+        <ellipse cx="120" cy="66" rx="61" ry="28" transform="rotate({{ i | times: 15 }} 120 66)"/>
+      {% endfor %}
+    {% else %}
+      {% for i in (0..10) %}
+        <path transform="translate(0 {{ i | times: 7 | plus: 28 }})" d="M5 0q19-22 38 0t38 0 38 0 38 0 38 0 38 0"/>
+      {% endfor %}
+  {% endcase %}
+</svg>

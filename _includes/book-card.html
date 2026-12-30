@@ -1,9 +1,8 @@
 <article class="story">
   <a href="{{ include.post.url | relative_url }}">
-    {% include story-image.html story=include.post %}
-    <p class="eyebrow">{{ include.post.format | default: 'Essay' | escape }}</p>
+    <p class="eyebrow">{% if include.featured %}<span class="sun" aria-hidden="true"></span>Featured {% endif %}{{ include.post.format | default: 'Essay' | escape }}</p>
     <h3>{% include story-title.html story=include.post %}</h3>
-    {% if include.post.description %}<p class="standfirst">{{ include.post.description | strip | escape }}</p>{% endif %}
     {% include story-meta.html story=include.post %}
+    <span class="entry-arrow" aria-hidden="true">↗</span>
   </a>
 </article>
