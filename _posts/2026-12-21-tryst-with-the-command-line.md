@@ -7,31 +7,29 @@ thumbnail: /assets/prints/command-small.webp
 hero_alt: A computer with a blinking prompt sits among blue mountains.
 category: rabbit-holes
 date: 2026-12-21
-title: "The dark side of computer"
-description: "Black window into the world inside your computer"
+title: "Commanding the line"
+description: "How dark boxes free you up"
 ---
-I had a very non-linear path to the command line. Here is the story if you are interested. 
+The computers were supposed to be bicycles for your mind. This was when they were not interconnected and capitalism did not want to make money out of them. 
 
-Launching of GUI was considered to be revolutionary. It made computers more accessible to the general public and while expanding the market to the wider audience. The GUI let the general public and the noobs a way of interacting with the wider world.
+With connection now sneaking up in new ways into your computer, the goal is not connection ever more. Computers are no longer the instruments which helped us getting work done. You are now seeing the version of reality which a few bigger corporations want to show you in pursuit of shareholder value. 
 
-Almost four decades after the invention of GUI, I find myself going back to interacting with computers via the GUI. So, here is short note on how it happened for me. 
+Command line is still not battlefront of your attention. This remains one of the few tools remaining at disposal if one wants to reclaim their loitering attention. 
 
-I grew up with a computer for as long as I can remember. There were difficult circumstances while I was growing up. But there never a single time when I did not have a computer growing up. The first computer which I remember was made from different parts. All of its parts were assembled from different manufacturers. It ran a pirated version of Windows XP. I mostly played games in it. Later, I graduated to a Dell Computer which I used to complete my school assignments or do small coding projects. 
+Graphical User Interface (GUI) made the computer 'personal' for its user away from people other than programmers. GUI was colourful and made it easier for masses to interact with the computer and incorporate into the daily lives. The big brothers of our times have assumed a colourful visage so that users can spend a lot of time using them. 
 
-In college, I convinced my father to get me a laptop. It ran a pirated version of Microsoft Windows.
+My path to command line was non-linear. I had grown up around computers. Being Indian and poor meant you can only access a certain type of computer: a pirated windows computer. My interactions with the software to play games and listen to music. Internet connectivity had not reached the place where I lived. During my high school years, I used the computer to complete my programming assignments. 
 
-On a particular Friday evening, my laptop showed me message. "Your laptop is under our control and email xxx for more details". The taste of Rasomware too expensive for a broke college student. 
+This changed for me when I went to college and got a pirated Windows laptop. One fine day, my device was infected with rasomware. This is a software were hackers get access to your file system and hold you to ransom for you to get access. 
 
-I requested a friend from the IT department to help me. He had more understanding about software and hardware. He installed Ubuntu for me. It ticked all the boxes for me - it was safe, had a passable interface and most importantly was free. That was the beginning of my tryst with the terminal. 
+A friend installed Ubuntu for me. It covered two of most important things: safety and was without any license. This was important for a broke college student who had a social science degree. I could compensate for the license cost through time. 
 
-Like MacOs and Windows you are not spoonfed anything in Linux. A good part of its functionality is through the command line. So 'sudo apt update' was the gateway drug for me. In beginning I would see the command for the update being type and bunch of text being written down.
+Ubuntu has a GUI. But to do most of things you would need CLI. 'sudo apt update' became my gateway drug. 
 
-Then I realised that there was a multi-verse of Linux Operating Systems. Every two weeks or so, I would boot a different Linux Os on my device. I went all the way from Ubuntu, Manjaro, Kali, and finally settled on Elementary OS. Elementary OS copied Mac Os left, right and centre. It felt I had found a cheat code to make my cheap laptop look like MacOs. 
+Throughout the next 6-7 years, I experimented with different distros. I traversed all the way through Manjaro, Kali, Arch (it gave you keys to the kitchen literally) and FreeBSD. The different distros were not heavy on the ageing hardware. I finally settled on Fedora which I used for sometime before being a Mac convert. 
 
-Later I found Federa to be a good mix of utility, functionality and asthetics of MacOs. I had Federa for a long time before I upgraded to MacOs. There are other parts to using the command line terminal than just the pure functional part. 
+The simple command line utilities like arranging folders, copy pasting files, and doing numerous others thing are much more easier to be done through the command line rather than GUI. 
 
+The dark screen of the command line lets you get your wandering focus back to where it belong. In the days to come I shall experiment with the command line utilities across email, internet search etc. 
 
-I am constantly wowed by the fact that command line gives you the ability to access computers in a entirely different way. Things like selecting a lot of files together, arranging folders, copy-pasting a 4000 files etc. becomes easy through the terminal once you gain hold of the commands. My favourite one is the wild card which is through using '*' symbol. 
-
-Using the command line makes you believe that the world is malleable. You stand a chance to make your computer act according to your will. The black and white interface restores your attention, in the world of visual torture. The black and white helps you focus on what matters more to you. The big tech internet is blackhole wanting all your attention. So, you can decide on things which are important to you and not become slave to algorithm which wants to get your attention. 
-
+The consistent use of command line makes you see that the computer and world is malleable. You can customise everything according to your needs. I am writing this through my terminal. I believe in the time to come it is the only to save your attention from the blackhole of big tech led internet and from slavery of the algorithm.  
